@@ -62,7 +62,7 @@ One-time Kaggle setup: [`docs/kaggle-notes.md`](docs/kaggle-notes.md). Then:
 
 ```bash
 uv sync
-uv run pytest -q                                                          # 22 tests, < 1 s
+uv run pytest -q                                                          # 28 tests, < 1 s
 uv run python scripts/launch.py --config configs/smoke.toml --mode smoke  # probe batch/precision, resume, EGL
 # set steps / batch_size / precision in configs/{a,b,c}_*.toml from the smoke log, then:
 for r in a_default b_lora_r64 c_lora_r8; do uv run python scripts/launch.py --config configs/$r.toml --mode train; done
