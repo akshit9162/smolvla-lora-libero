@@ -57,13 +57,13 @@ def render_train_cmd(cfg: RunConfig) -> list[str]:
         f"--batch_size={cfg.batch_size}",
         f"--seed={cfg.seed}",
         f"--save_freq={cfg.save_freq}",
-        "--eval_freq=0",  # evaluation is a separate, fixed-protocol step
+        "--env_eval_freq=0",  # evaluation is a separate, fixed-protocol step
         f"--output_dir=outputs/{cfg.name}-{config_hash(cfg)}",
         "--policy.push_to_hub=true",
         f"--policy.repo_id={cfg.hub_repo}",
     ]
-    if cfg.precision == "fp16":
-        argv.append("--policy.use_amp=true")
+    # lerobot-train takes precision from the accelerator; policy.use_amp only affects lerobot-eval.
+    argv.append(f"--accelerator.mixed_precision={'fp16' if cfg.precision == 'fp16' else 'no'}")
     if cfg.peft_r is not None:
         argv += ["--peft.method_type=LORA", f"--peft.r={cfg.peft_r}", f"--peft.lora_alpha={cfg.peft_alpha}"]
     return argv

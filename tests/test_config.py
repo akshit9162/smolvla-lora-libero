@@ -46,6 +46,7 @@ def test_train_cmd_pins_dataset_env_and_output():
         "--batch_size=8",
         "--seed=1000",
         "--policy.repo_id=user/run-a",
+        "--env_eval_freq=0",  # C1: TrainPipelineConfig has env_eval_freq, not eval_freq
     ):
         assert flag in argv
     assert f"--output_dir=outputs/a-{config_hash(BASE)}" in argv
@@ -81,3 +82,15 @@ def test_load_config_roundtrip(tmp_path: Path):
         'hub_repo = "user/run-a"\nsave_freq = 50\n'
     )
     assert load_config(p) == BASE
+
+
+def test_fp16_uses_accelerator_mixed_precision():
+    # I1: lerobot-train ignores policy.use_amp; precision comes from the accelerator config.
+    fp16 = render_train_cmd(replace(BASE, precision="fp16"))
+    assert "--accelerator.mixed_precision=fp16" in fp16
+    assert not any(a.startswith("--policy.use_amp") for a in fp16)
+    assert "--accelerator.mixed_precision=no" in render_train_cmd(BASE)
+
+
+def test_no_unknown_eval_freq_flag():
+    assert not any(a.startswith("--eval_freq") for a in render_train_cmd(BASE))

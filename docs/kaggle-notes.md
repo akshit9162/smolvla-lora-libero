@@ -14,7 +14,9 @@
 - LeRobot `51d8341111b07a7a57e5b27efd8bdea993aa50dd` (main on 2026-12-02; `docs/source/peft_training.mdx` documents `--peft.method_type`).
 - LeRobot requires Python ≥ 3.12, so the kernel installs it into a uv-managed 3.12 venv at `/kaggle/tmp/venv`
   instead of Kaggle's system Python.
-- Hub repos: policies `akshitgupta9162/smolvla-<run>`, checkpoint mirrors `akshitgupta9162/smolvla-<run>-ckpt` (private).
+- Hub repos: policies `akshitgupta9162/smolvla-<run>`; checkpoint mirrors `akshitgupta9162/smolvla-<run>-ckpt-<config hash>` (private), so an edited config never resumes an old checkpoint.
+- Kernels request `machine_shape: NvidiaTeslaT4`, install torch with `--torch-backend=auto`, and abort if CUDA is unavailable.
+- Checkpoints live in `/kaggle/tmp/outputs/` (more room than `/kaggle/working`); after each mirror push only the newest step directory is kept.
 
 ## Smoke test (Task 2)
 
