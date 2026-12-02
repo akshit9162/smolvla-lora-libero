@@ -1,0 +1,12 @@
+# Task 2 smoke test: batch/precision probe, 100 + 100 steps with a resume, one eval episode.
+name = "smoke"
+group = "smoke"
+lerobot_commit = "51d8341111b07a7a57e5b27efd8bdea993aa50dd"  # main @ 2026-12-02, has --peft
+seed = 1000
+steps = 200
+batch_size = 8
+lr = 1e-4
+scheduler_decay_lr = 2.5e-6
+precision = "fp32"
+hub_repo = "akshitgupta9162/smolvla-smoke"
+save_freq = 100
