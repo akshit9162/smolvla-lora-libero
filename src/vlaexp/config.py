@@ -8,7 +8,10 @@ from pathlib import Path
 from typing import Literal
 
 BASE_POLICY = "lerobot/smolvla_base"
-DATASET = "HuggingFaceVLA/libero"
+# lerobot/libero: same 1,693 episodes as HuggingFaceVLA/libero, but MP4 (1.9 GB vs 69.9 GB),
+# which fits Kaggle's disk. Revision pinned so results stay comparable if the Hub copy changes.
+DATASET = "lerobot/libero"
+DATASET_REVISION = "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4"
 SUITE = "libero_spatial"
 
 
@@ -42,6 +45,8 @@ def render_train_cmd(cfg: RunConfig) -> list[str]:
         "lerobot-train",
         f"--policy.path={BASE_POLICY}",
         f"--dataset.repo_id={DATASET}",
+        f"--dataset.revision={DATASET_REVISION}",
+        "--dataset.video_backend=torchcodec",
         "--policy.input_features=null",
         "--policy.output_features=null",
         f"--policy.optimizer_lr={cfg.lr}",

@@ -14,6 +14,8 @@ def build_kernel(cfg: RunConfig, mode: Mode, out_root: Path, kaggle_user: str, p
                  n_action_steps: int | None = None) -> Path:
     if mode == "eval" and not policy_path:
         raise ValueError("eval mode needs policy_path")
+    if mode == "train" and cfg.steps <= 0:
+        raise ValueError(f"{cfg.name}: steps is {cfg.steps}; set the budget from the smoke test first")
     output_dir = f"outputs/{cfg.name}-{config_hash(cfg)}"
     plan = {
         "name": cfg.name,

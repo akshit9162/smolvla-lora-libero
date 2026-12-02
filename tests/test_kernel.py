@@ -64,3 +64,11 @@ def test_resume_argv_keeps_step_target():
     assert run_kernel.resume_argv(argv, Path("/x/train_config.json")) == [
         "lerobot-train", "--config_path=/x/train_config.json", "--resume=true", "--steps=200",
     ]
+
+
+def test_build_kernel_refuses_unset_step_budget(tmp_path: Path):
+    import pytest
+    from dataclasses import replace
+
+    with pytest.raises(ValueError, match="steps"):
+        build_kernel(replace(CFG, steps=0), "train", tmp_path, kaggle_user="someone")

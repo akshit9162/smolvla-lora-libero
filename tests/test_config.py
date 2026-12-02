@@ -37,7 +37,9 @@ def test_train_cmd_pins_dataset_env_and_output():
     assert argv[0] == "lerobot-train"
     for flag in (
         "--policy.path=lerobot/smolvla_base",
-        "--dataset.repo_id=HuggingFaceVLA/libero",
+        "--dataset.repo_id=lerobot/libero",  # 1.9 GB MP4; HuggingFaceVLA/libero is 69.9 GB
+        "--dataset.revision=a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+        "--dataset.video_backend=torchcodec",
         "--env.type=libero",
         "--env.task=libero_spatial",
         "--steps=100",

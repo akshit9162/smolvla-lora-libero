@@ -1,0 +1,12 @@
+# Group abc: identical seed, steps, batch and precision (enforced by check_group).
+name = "a_default"
+group = "abc"
+lerobot_commit = "51d8341111b07a7a57e5b27efd8bdea993aa50dd"
+seed = 1000
+steps = 0  # PENDING: floor(0.85 * 6h * 3600 * steps_per_sec) from the smoke test, cap 30000
+batch_size = 8  # PENDING: largest batch the smoke probe fit
+lr = 1e-4
+scheduler_decay_lr = 2.5e-6
+precision = "fp32"  # PENDING: fp16 if the smoke probe showed AMP works
+hub_repo = "akshitgupta9162/smolvla-a-default"
+save_freq = 2000
