@@ -5,3 +5,4 @@ __pycache__/
 *.egg-info/
 build/
 outputs/
+results/hf/*/job_log.txt

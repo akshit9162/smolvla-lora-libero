@@ -36,7 +36,11 @@ uv run python scripts/launch.py --config configs/smoke.toml --mode eval \
 | | Success (Spatial) | 95 % Wilson CI | n |
 |---|---|---|---|
 | Paper | 90 % | – | 100 |
-| Ours | _pending Kaggle run_ | | |
+| Ours | 77 % | 67.8–84.2 | 100 |
+
+Run on HF Jobs (L4) by `scripts/pipeline.py`, stage `parity`, with `--rename_map` image→camera1, image2→camera2
+(LeRobot `benchmarks/benchmarks.yaml`). The interval excludes 90 %: the harness does not reproduce the paper.
+Task 5 scores 0/10; the other nine average 86 %. See the README §1 for candidate causes.
 
 Parity = the paper's 90 % lies inside our interval. If it does not, check in order:
 `n_action_steps`, image resolution / camera keys, eval seed, LeRobot version, dataset revision.
