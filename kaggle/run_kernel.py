@@ -159,6 +159,9 @@ def setup() -> None:
     # Fail now, not after a silent CPU fallback that looks like a slow but successful probe.
     run([str(VENV / "bin" / "python"), "-c",
          "import torch; assert torch.cuda.is_available(), 'CUDA unavailable'; print('GPU', torch.cuda.get_device_name())"])
+    # hf-libero asks where to keep datasets on its first import and dies on EOF in a headless job.
+    # Answer "n" (package defaults) once here, which writes ~/.libero/config.yaml for every later import.
+    subprocess.run([str(VENV / "bin" / "python"), "-c", "import libero.libero"], input="n\n", text=True, check=True)
 
 
 # --- checkpoint mirroring ---------------------------------------------------------------
