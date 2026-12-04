@@ -73,3 +73,8 @@ def apply_budget(text: str, steps: int, batch_size: int, precision: str) -> str:
 def pick_best(success: dict[str, float]) -> str:
     """Highest success rate; ties go to the earlier run (A before B before C)."""
     return max(success, key=success.get)
+
+
+def image_pull_failed(stage: str, message: str) -> bool:
+    """Docker Hub rate limits (429) fail the job before it starts, so relaunching costs nothing."""
+    return stage == "ERROR" and ("pulling image" in message or "ErrImagePull" in message)

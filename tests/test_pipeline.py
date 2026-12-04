@@ -51,3 +51,12 @@ def test_worst_case_spend_fits_cap():
 
 def test_pick_best_prefers_highest_then_first():
     assert pick_best({"a_default": 0.7, "b_lora_r64": 0.8, "c_lora_r8": 0.8}) == "b_lora_r64"
+
+
+def test_image_pull_errors_are_free_to_retry():
+    from vlaexp.pipeline import image_pull_failed
+
+    msg = 'Job image specification error: Back-off pulling image "docker.io/x": ErrImagePull: 429 Too Many Requests'
+    assert image_pull_failed("ERROR", msg)
+    assert not image_pull_failed("ERROR", "command failed with exit code 1")
+    assert not image_pull_failed("COMPLETED", msg)

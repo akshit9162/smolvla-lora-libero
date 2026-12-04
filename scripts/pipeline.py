@@ -14,7 +14,7 @@ from huggingface_hub import HfApi, get_token, snapshot_download
 
 from vlaexp.config import check_group, load_config
 from vlaexp.launch import HF_IMAGE, build_hf_job
-from vlaexp.pipeline import STAGES, apply_budget, parse_smoke_log, pick_best, step_budget, worst_case_cost
+from vlaexp.pipeline import STAGES, apply_budget, image_pull_failed, parse_smoke_log, pick_best, step_budget, worst_case_cost
 from vlaexp.results import parse_eval_info
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,16 +39,17 @@ def save_state(state: dict) -> None:
     STATE.write_text(json.dumps(state, indent=2))
 
 
-def wait(api: HfApi, job_id: str) -> str:
+def wait(api: HfApi, job_id: str) -> tuple[str, str]:
+    """Block until the job ends; returns (stage, status message)."""
     last = None
     while True:
-        stage = api.inspect_job(job_id=job_id).status.stage
-        stage = getattr(stage, "value", stage)  # JobStage enum -> plain str for the state file
+        status = api.inspect_job(job_id=job_id).status
+        stage = getattr(status.stage, "value", status.stage)  # JobStage enum -> plain str for the state file
         if stage != last:
             say(f"  job {job_id}: {stage}")
             last = stage
         if stage in FINAL:
-            return stage
+            return stage, status.message or ""
         time.sleep(60)
 
 
@@ -67,6 +68,21 @@ def fetch_outputs(api: HfApi, stage: str, job_id: str) -> Path:
 def success_rate(eval_info: Path) -> float:
     episodes = [s for runs in parse_eval_info(eval_info).values() for s in runs]
     return sum(episodes) / len(episodes)
+
+
+def launch(api: HfApi, token: str, st, state: dict) -> dict:
+    cfg_name = st.config or pick_best({state[f"eval_{c[0]}"]["config"]: state[f"eval_{c[0]}"]["success"] for c in ABC})
+    cfg = load_config(CONFIGS / f"{cfg_name}.toml")
+    if st.mode == "train":
+        check_group([load_config(CONFIGS / f"{c}.toml") for c in ABC])
+    policy = st.policy or (cfg.hub_repo if st.mode == "eval" else None)
+    job = build_hf_job(cfg, st.mode, ROOT / "build" / "hf", stage=st.name, results_repo=RESULTS_REPO,
+                       policy_path=policy, n_action_steps=st.n_action_steps)
+    info = api.run_uv_job(str(job.script), image=HF_IMAGE, flavor=job.flavor, timeout=job.timeout,
+                          secrets={"HF_TOKEN": token}, name=job.name)
+    say(f"{st.name}: launched {info.id} on {job.flavor} ({job.timeout} max) {info.url}")
+    return {"job_id": info.id, "url": info.url, "config": cfg_name, "flavor": job.flavor,
+            "timeout": job.timeout, "launched": time.strftime("%Y-%m-%dT%H:%M:%S")}
 
 
 def main() -> None:
@@ -88,25 +104,20 @@ def main() -> None:
         rec = state.setdefault(st.name, {})
         if rec.get("done"):
             continue
-        if "job_id" not in rec:
-            cfg_name = st.config or pick_best({state[f"eval_{c[0]}"]["config"]: state[f"eval_{c[0]}"]["success"]
-                                               for c in ABC})
-            cfg = load_config(CONFIGS / f"{cfg_name}.toml")
-            if st.mode == "train":
-                check_group([load_config(CONFIGS / f"{c}.toml") for c in ABC])
-            policy = st.policy or (cfg.hub_repo if st.mode == "eval" else None)
-            job = build_hf_job(cfg, st.mode, ROOT / "build" / "hf", stage=st.name, results_repo=RESULTS_REPO,
-                               policy_path=policy, n_action_steps=st.n_action_steps)
-            info = api.run_uv_job(str(job.script), image=HF_IMAGE, flavor=job.flavor, timeout=job.timeout,
-                                  secrets={"HF_TOKEN": token}, name=job.name)
-            rec |= {"job_id": info.id, "url": info.url, "config": cfg_name, "flavor": job.flavor,
-                    "timeout": job.timeout, "launched": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        while True:
+            if "job_id" not in rec:
+                rec |= launch(api, token, st, state)
+                save_state(state)
+            else:
+                say(f"{st.name}: waiting on already-launched {rec['job_id']}")
+            rec["status"], message = wait(api, rec["job_id"])
+            if not (image_pull_failed(rec["status"], message) and rec.get("pull_retries", 0) < 5):
+                break
+            say(f"  image pull failed before the job started ({message[:100]}); relaunching in 5 min")
+            rec["pull_retries"] = rec.get("pull_retries", 0) + 1
+            del rec["job_id"]
             save_state(state)
-            say(f"{st.name}: launched {info.id} on {job.flavor} ({job.timeout} max) {info.url}")
-        else:
-            say(f"{st.name}: waiting on already-launched {rec['job_id']}")
-
-        rec["status"] = wait(api, rec["job_id"])
+            time.sleep(300)
         out = fetch_outputs(api, st.name, rec["job_id"])
         log = (out / "log.txt").read_text() if (out / "log.txt").exists() else ""
         if rec["status"] != "COMPLETED" or f"STAGE OK {st.name}" not in log:
