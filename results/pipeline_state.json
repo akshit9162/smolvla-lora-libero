@@ -1,0 +1,18 @@
+{
+  "smoke": {
+    "job_id": "6b12a526dccc34da944d2e51",
+    "url": "https://huggingface.co/jobs/akshitgupta9162/6b12a526dccc34da944d2e51",
+    "config": "smoke",
+    "flavor": "a100-large",
+    "timeout": "75m",
+    "launched": "2026-12-04T17:03:59",
+    "status": "COMPLETED",
+    "budget": {
+      "batch_size": 64,
+      "precision": "bf16",
+      "steps_per_sec": 1.6688918558077437,
+      "steps": 9012
+    },
+    "done": true
+  }
+}
