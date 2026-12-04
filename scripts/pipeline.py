@@ -1,0 +1,135 @@
+"""Run every stage on Hugging Face Jobs in order: uv run python scripts/pipeline.py [--until STAGE]
+
+State lives in results/pipeline_state.json, so a re-run waits on the job already launched for a
+stage instead of launching (and paying for) it again. Any failed stage stops the pipeline: no
+automatic retries, so the bill stays under the worst case printed at start.
+"""
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+from huggingface_hub import HfApi, get_token, snapshot_download
+
+from vlaexp.config import check_group, load_config
+from vlaexp.launch import HF_IMAGE, build_hf_job
+from vlaexp.pipeline import STAGES, apply_budget, parse_smoke_log, pick_best, step_budget, worst_case_cost
+from vlaexp.results import parse_eval_info
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIGS = ROOT / "configs"
+STATE = ROOT / "results" / "pipeline_state.json"
+DOWNLOADS = ROOT / "results" / "hf"
+RESULTS_REPO = "akshitgupta9162/smolvla-lora-libero-results"
+ABC = ("a_default", "b_lora_r64", "c_lora_r8")
+FINAL = {"COMPLETED", "ERROR", "CANCELED", "DELETED"}
+
+
+def say(msg: str) -> None:
+    print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
+
+
+def load_state() -> dict:
+    return json.loads(STATE.read_text()) if STATE.exists() else {}
+
+
+def save_state(state: dict) -> None:
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, indent=2))
+
+
+def wait(api: HfApi, job_id: str) -> str:
+    last = None
+    while True:
+        stage = api.inspect_job(job_id=job_id).status.stage
+        stage = getattr(stage, "value", stage)  # JobStage enum -> plain str for the state file
+        if stage != last:
+            say(f"  job {job_id}: {stage}")
+            last = stage
+        if stage in FINAL:
+            return stage
+        time.sleep(60)
+
+
+def fetch_outputs(api: HfApi, stage: str, job_id: str) -> Path:
+    out = DOWNLOADS / stage
+    out.mkdir(parents=True, exist_ok=True)
+    # The job's own stdout survives even a timeout kill, when the in-job upload never ran.
+    (out / "job_log.txt").write_text("\n".join(api.fetch_job_logs(job_id=job_id)))
+    try:
+        snapshot_download(RESULTS_REPO, repo_type="dataset", allow_patterns=[f"{stage}/**"], local_dir=DOWNLOADS)
+    except Exception as e:  # noqa: BLE001  (repo absent if the job died before its first upload)
+        say(f"  no uploaded outputs for {stage} ({type(e).__name__})")
+    return out
+
+
+def success_rate(eval_info: Path) -> float:
+    episodes = [s for runs in parse_eval_info(eval_info).values() for s in runs]
+    return sum(episodes) / len(episodes)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cap", type=float, default=30.0, help="USD; refuse to start if the worst case exceeds it")
+    ap.add_argument("--until", help="stop after this stage")
+    args = ap.parse_args()
+
+    worst = worst_case_cost()
+    say(f"worst-case bill for all stages: ${worst:.2f} (cap ${args.cap:.2f})")
+    if worst > args.cap:
+        raise SystemExit("worst case exceeds the cap; shorten timeouts in vlaexp.launch.HF_FLAVOR")
+    api, token = HfApi(), get_token()
+    if not token:
+        raise SystemExit("not logged in: run `uvx hf auth login`")
+    state = load_state()
+
+    for st in STAGES:
+        rec = state.setdefault(st.name, {})
+        if rec.get("done"):
+            continue
+        if "job_id" not in rec:
+            cfg_name = st.config or pick_best({state[f"eval_{c[0]}"]["config"]: state[f"eval_{c[0]}"]["success"]
+                                               for c in ABC})
+            cfg = load_config(CONFIGS / f"{cfg_name}.toml")
+            if st.mode == "train":
+                check_group([load_config(CONFIGS / f"{c}.toml") for c in ABC])
+            policy = st.policy or (cfg.hub_repo if st.mode == "eval" else None)
+            job = build_hf_job(cfg, st.mode, ROOT / "build" / "hf", stage=st.name, results_repo=RESULTS_REPO,
+                               policy_path=policy, n_action_steps=st.n_action_steps)
+            info = api.run_uv_job(str(job.script), image=HF_IMAGE, flavor=job.flavor, timeout=job.timeout,
+                                  secrets={"HF_TOKEN": token}, name=job.name)
+            rec |= {"job_id": info.id, "url": info.url, "config": cfg_name, "flavor": job.flavor,
+                    "timeout": job.timeout, "launched": time.strftime("%Y-%m-%dT%H:%M:%S")}
+            save_state(state)
+            say(f"{st.name}: launched {info.id} on {job.flavor} ({job.timeout} max) {info.url}")
+        else:
+            say(f"{st.name}: waiting on already-launched {rec['job_id']}")
+
+        rec["status"] = wait(api, rec["job_id"])
+        out = fetch_outputs(api, st.name, rec["job_id"])
+        log = (out / "log.txt").read_text() if (out / "log.txt").exists() else ""
+        if rec["status"] != "COMPLETED" or f"STAGE OK {st.name}" not in log:
+            save_state(state)
+            tail = ((out / "job_log.txt").read_text().splitlines() or ["(no output)"])[-25:]
+            raise SystemExit(f"{st.name} failed ({rec['status']}); logs in {out}\n" + "\n".join(tail))
+
+        if st.mode == "smoke":
+            b = parse_smoke_log(log)
+            rec["budget"] = b | {"steps": step_budget(b["steps_per_sec"])}
+            for c in ABC:
+                p = CONFIGS / f"{c}.toml"
+                p.write_text(apply_budget(p.read_text(), rec["budget"]["steps"], b["batch_size"], b["precision"]))
+            say(f"  budget written to configs: {rec['budget']}")
+        elif st.mode == "eval":
+            rec["success"] = success_rate(out / f"eval_{rec['config']}" / "eval_info.json")
+            say(f"  {st.name}: success {rec['success']:.1%}")
+        rec["done"] = True
+        save_state(state)
+        if st.name == args.until:
+            break
+    say("pipeline finished")
+
+
+if __name__ == "__main__":
+    main()

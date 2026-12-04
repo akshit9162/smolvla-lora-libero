@@ -25,7 +25,7 @@ class RunConfig:
     batch_size: int
     lr: float
     scheduler_decay_lr: float
-    precision: Literal["fp32", "fp16"]
+    precision: Literal["fp32", "fp16", "bf16"]
     hub_repo: str
     save_freq: int
     peft_r: int | None = None
@@ -63,14 +63,14 @@ def render_train_cmd(cfg: RunConfig) -> list[str]:
         f"--policy.repo_id={cfg.hub_repo}",
     ]
     # lerobot-train takes precision from the accelerator; policy.use_amp only affects lerobot-eval.
-    argv.append(f"--accelerator.mixed_precision={'fp16' if cfg.precision == 'fp16' else 'no'}")
+    argv.append(f"--accelerator.mixed_precision={'no' if cfg.precision == 'fp32' else cfg.precision}")
     if cfg.peft_r is not None:
         argv += ["--peft.method_type=LORA", f"--peft.r={cfg.peft_r}", f"--peft.lora_alpha={cfg.peft_alpha}"]
     return argv
 
 
 def render_eval_cmd(
-    policy_path: str, seed: int, n_episodes: int = 10, n_action_steps: int | None = None
+    policy_path: str, seed: int, n_episodes: int = 10, n_action_steps: int | None = None, batch_size: int = 1
 ) -> list[str]:
     argv = [
         "lerobot-eval",
@@ -78,7 +78,7 @@ def render_eval_cmd(
         "--env.type=libero",
         f"--env.task={SUITE}",
         f"--eval.n_episodes={n_episodes}",
-        "--eval.batch_size=1",
+        f"--eval.batch_size={batch_size}",  # parallel envs per task
         f"--seed={seed}",
     ]
     if n_action_steps is not None:

@@ -1,6 +1,10 @@
-"""Kaggle kernel: install a pinned LeRobot, then train / evaluate / smoke-test one run.
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["huggingface_hub"]
+# ///
+"""Kaggle kernel or HF Jobs uv script: install a pinned LeRobot, then train / evaluate / smoke-test one run.
 
-Standalone on purpose (Kaggle runs this file alone). `scripts/launch.py` replaces the
+Standalone on purpose (the platform runs this file alone). `scripts/launch.py` replaces the
 PLAN line below with the run's JSON plan before pushing. Checkpoints are mirrored to a
 private Hugging Face repo so a killed 12-hour session resumes instead of restarting.
 """
@@ -18,8 +22,12 @@ from pathlib import Path
 
 PLAN = {}  # __PLAN__
 
-LOG = Path("/kaggle/working/log.txt")
-VENV = Path("/kaggle/tmp/venv")
+# Kaggle defaults; HF Jobs plans point both at /tmp/work (the container is discarded afterwards,
+# so everything under OUT is uploaded to the results repo when the run ends).
+WORK = Path(PLAN.get("work_root", "/kaggle/tmp"))
+OUT = Path(PLAN.get("out_root", "/kaggle/working"))
+LOG = OUT / "log.txt"
+VENV = WORK / "venv"
 # LeRobot's meter line: ... data_s:… prep_s:… updt_s:… step_s:<seconds per step> smp/s:… mem_gb:…
 _STEP_S = re.compile(r"\bstep_s:([0-9.]+)")
 _MEM_GB = re.compile(r"\bmem_gb:([0-9.]+)")
@@ -96,9 +104,23 @@ def NOT_FOUND_ERRORS() -> tuple[type[Exception], ...]:  # noqa: N802  (lazy: hub
     return (RepositoryNotFoundError, EntryNotFoundError)
 
 
+def hf_token() -> str | None:
+    """HF Jobs passes the token as a secret env var; Kaggle keeps it in its secrets store."""
+    if os.environ.get("HF_TOKEN"):
+        return os.environ["HF_TOKEN"]
+    try:
+        from kaggle_secrets import UserSecretsClient  # only exists on Kaggle
+
+        return UserSecretsClient().get_secret("HF_TOKEN")
+    except Exception as e:  # noqa: BLE001
+        log(f"HF_TOKEN secret not available ({e})")
+        return None
+
+
 def log(msg: str) -> None:
     line = f"[{time.strftime('%H:%M:%S')}] {msg}"
     print(line, flush=True)
+    LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a") as f:
         f.write(line + "\n")
 
@@ -120,21 +142,19 @@ def run(argv: list[str], check: bool = True) -> tuple[int, str]:
 
 def setup() -> None:
     os.environ["MUJOCO_GL"] = "egl"
-    try:
-        from kaggle_secrets import UserSecretsClient  # only exists on Kaggle
-
-        os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")
-    except Exception as e:  # noqa: BLE001
-        log(f"HF_TOKEN secret not available ({e})")
-    if PLAN["mode"] in ("train", "smoke") and not os.environ.get("HF_TOKEN"):
-        raise SystemExit("HF_TOKEN is required to mirror checkpoints and push the policy; attach the Kaggle secret")
+    token = hf_token()
+    if token:
+        os.environ["HF_TOKEN"] = token
+    if (PLAN["mode"] in ("train", "smoke") or PLAN.get("results_repo")) and not token:
+        raise SystemExit("HF_TOKEN is required to mirror checkpoints and upload results; attach the secret")
     # LeRobot needs Python >= 3.12; Kaggle's image may be older, so use a uv-managed 3.12 venv.
     # --torch-backend=auto picks the torch CUDA build that matches the machine's driver.
     pkg = f"lerobot[smolvla,libero,peft] @ git+https://github.com/huggingface/lerobot@{PLAN['lerobot_commit']}"
-    run([sys.executable, "-m", "pip", "install", "-q", "uv", "huggingface_hub"])
-    run([sys.executable, "-m", "uv", "venv", str(VENV), "--python", "3.12"])
-    run([sys.executable, "-m", "uv", "pip", "install", "--python", str(VENV / "bin" / "python"),
-         "--torch-backend=auto", pkg])
+    uv = [shutil.which("uv")] if shutil.which("uv") else [sys.executable, "-m", "uv"]
+    if uv[0] == sys.executable:  # Kaggle: no uv, and huggingface_hub may be missing
+        run([sys.executable, "-m", "pip", "install", "-q", "uv", "huggingface_hub"])
+    run([*uv, "venv", str(VENV), "--python", "3.12"])
+    run([*uv, "pip", "install", "--python", str(VENV / "bin" / "python"), "--torch-backend=auto", pkg])
     os.environ["PATH"] = f"{VENV / 'bin'}{os.pathsep}{os.environ['PATH']}"  # lerobot-train / lerobot-eval
     # Fail now, not after a silent CPU fallback that looks like a slow but successful probe.
     run([str(VENV / "bin" / "python"), "-c",
@@ -155,7 +175,7 @@ def pull_checkpoint(total_steps: int) -> Path | None:
     """Restore checkpoints/last from the hub mirror, if one exists. Returns its train_config.json."""
     from huggingface_hub import snapshot_download
 
-    with tempfile.TemporaryDirectory(dir="/kaggle/tmp") as tmp:
+    with tempfile.TemporaryDirectory(dir=WORK) as tmp:
         try:
             snapshot_download(PLAN["mirror_repo"], allow_patterns=["checkpoints/last/**"], local_dir=tmp)
         except NOT_FOUND_ERRORS() as e:  # absent on a first run; anything else must not mean "start over"
@@ -215,22 +235,19 @@ def train(argv: list[str]) -> str:
 def smoke() -> None:
     delete_mirror()  # a stale mirror from an earlier smoke run would make this one train 0 steps
     base = with_overrides(PLAN["train_argv"], {"--log_freq": "10"})
-    probe_root = "/kaggle/tmp/probe"
+    probe_root = f"{WORK}/probe"
     chosen = None
-    for bs in (32, 16, 8):
-        for precision in ("fp16", "no"):
-            argv = with_overrides(base, {"--steps": "30", "--batch_size": str(bs), "--save_freq": "1000000",
-                                         "--policy.push_to_hub": "false", "--output_dir": f"{probe_root}-{bs}-{precision}",
-                                         "--accelerator.mixed_precision": precision})
-            code, out = run(argv, check=False)
-            shutil.rmtree(f"{probe_root}-{bs}-{precision}", ignore_errors=True)
-            if code == 0:
-                chosen = {"batch_size": bs, "mixed_precision": precision,
-                          "steps_per_sec": steps_per_sec(out), "peak_mem_gb": peak_mem_gb(out)}
-                break
-            log(f"probe failed: batch {bs}, mixed_precision {precision}")
-        if chosen:
+    for bs, precision in PLAN["probe"]:
+        argv = with_overrides(base, {"--steps": "30", "--batch_size": str(bs), "--save_freq": "1000000",
+                                     "--policy.push_to_hub": "false", "--output_dir": f"{probe_root}-{bs}-{precision}",
+                                     "--accelerator.mixed_precision": precision})
+        code, out = run(argv, check=False)
+        shutil.rmtree(f"{probe_root}-{bs}-{precision}", ignore_errors=True)
+        if code == 0:
+            chosen = {"batch_size": bs, "mixed_precision": precision,
+                      "steps_per_sec": steps_per_sec(out), "peak_mem_gb": peak_mem_gb(out)}
             break
+        log(f"probe failed: batch {bs}, mixed_precision {precision}")
     log("PROBE " + json.dumps(chosen))
     if not chosen:
         raise SystemExit("no batch size / precision combination trained")
@@ -244,21 +261,38 @@ def smoke() -> None:
     train(with_overrides(argv, {"--steps": "200"}))
     eval_argv = with_overrides(PLAN["eval_argv"], {"--policy.path": f"{PLAN['output_dir']}/checkpoints/last/pretrained_model",
                                                     "--eval.n_episodes": "1"})
-    run(eval_argv + ["--output_dir=/kaggle/working/eval_smoke"])
+    run(eval_argv + [f"--output_dir={OUT}/eval_smoke"])
     log("SMOKE OK")
 
 
+def publish_outputs() -> None:
+    """Upload log + eval outputs to `<results_repo>/<stage>/` (HF Jobs containers are discarded)."""
+    if not PLAN.get("results_repo") or not os.environ.get("HF_TOKEN"):
+        return
+    from huggingface_hub import HfApi
+
+    api = HfApi()
+    api.create_repo(PLAN["results_repo"], repo_type="dataset", private=True, exist_ok=True)
+    api.upload_folder(folder_path=str(OUT), path_in_repo=PLAN["stage"], repo_id=PLAN["results_repo"],
+                      repo_type="dataset", ignore_patterns=["**/videos/**", "*.mp4"])
+
+
 def main() -> None:
-    setup()
-    mode = PLAN["mode"]
-    if mode == "smoke":
-        smoke()
-    elif mode == "train":
-        train(PLAN["train_argv"])
-    elif mode == "eval":
-        run(PLAN["eval_argv"] + [f"--output_dir=/kaggle/working/eval_{PLAN['name']}"])
-    else:
-        raise SystemExit(f"unknown mode {mode}")
+    OUT.mkdir(parents=True, exist_ok=True)
+    try:
+        setup()
+        mode = PLAN["mode"]
+        if mode == "smoke":
+            smoke()
+        elif mode == "train":
+            train(PLAN["train_argv"])
+        elif mode == "eval":
+            run(PLAN["eval_argv"] + [f"--output_dir={OUT}/eval_{PLAN['name']}"])
+        else:
+            raise SystemExit(f"unknown mode {mode}")
+        log(f"STAGE OK {PLAN.get('stage', mode)}")
+    finally:
+        publish_outputs()  # failures too: the log is how a failed stage gets diagnosed
 
 
 if __name__ == "__main__" and PLAN:

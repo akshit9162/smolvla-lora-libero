@@ -1,0 +1,53 @@
+from pathlib import Path
+
+import pytest
+
+from vlaexp.pipeline import STAGES, apply_budget, parse_smoke_log, pick_best, step_budget, worst_case_cost
+
+SMOKE_LOG = """
+[04:10:00] PROBE {"batch_size": 64, "mixed_precision": "bf16", "steps_per_sec": 2.0, "peak_mem_gb": 40.1}
+[04:30:00] THROUGHPUT steps_per_sec=2.5 peak_mem_gb=40.0
+[04:50:00] SMOKE OK
+"""
+
+
+def test_parse_smoke_log():
+    assert parse_smoke_log(SMOKE_LOG) == {"batch_size": 64, "precision": "bf16", "steps_per_sec": 2.5}
+
+
+def test_parse_smoke_log_requires_ok():
+    with pytest.raises(ValueError, match="SMOKE OK"):
+        parse_smoke_log(SMOKE_LOG.replace("SMOKE OK", "boom"))
+
+
+def test_parse_smoke_log_no_amp_means_fp32():
+    log = SMOKE_LOG.replace('"mixed_precision": "bf16"', '"mixed_precision": "no"')
+    assert parse_smoke_log(log)["precision"] == "fp32"
+
+
+def test_step_budget_fills_train_hours_and_caps():
+    assert step_budget(2.5) == int(1.5 * 3600 * 2.5)  # 13500
+    assert step_budget(10.0) == 30000
+
+
+def test_apply_budget_rewrites_pending_fields():
+    src = Path(__file__).resolve().parents[1] / "configs" / "b_lora_r64.toml"
+    out = apply_budget(src.read_text(), steps=13500, batch_size=64, precision="bf16")
+    assert "steps = 13500" in out and "batch_size = 64" in out and 'precision = "bf16"' in out
+    assert "PENDING" not in out and "peft_r = 64" in out
+
+
+def test_stages_run_in_plan_order():
+    # chunk 1 is eval of the best run itself (paper protocol), so only 10 and 50 are new evals
+    assert [s.name for s in STAGES] == [
+        "smoke", "parity", "train_a", "train_b", "train_c", "eval_a", "eval_b", "eval_c", "chunk_10", "chunk_50",
+    ]
+
+
+def test_worst_case_spend_fits_cap():
+    # every job is killed at its timeout, so the sum of timeouts x hourly price bounds the bill
+    assert worst_case_cost(STAGES) <= 30.0
+
+
+def test_pick_best_prefers_highest_then_first():
+    assert pick_best({"a_default": 0.7, "b_lora_r64": 0.8, "c_lora_r8": 0.8}) == "b_lora_r64"
