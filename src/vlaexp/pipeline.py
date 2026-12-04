@@ -7,6 +7,10 @@ from dataclasses import dataclass
 from vlaexp.launch import HF_FLAVOR, HF_PRICE_PER_HOUR
 
 PARITY_POLICY = "lerobot/smolvla_libero"
+# LeRobot's own LIBERO parity mapping (benchmarks/benchmarks.yaml at the pinned commit): the public
+# checkpoint was trained on camera1/camera2; our runs train on the dataset's own names and need none.
+LIBERO_TO_SMOLVLA = {"observation.images.image": "observation.images.camera1",
+                     "observation.images.image2": "observation.images.camera2"}
 TRAIN_HOURS = 1.5  # of the 2 h train timeout; the rest covers install, dataset download, final push
 STEP_CAP = 30000
 
@@ -18,11 +22,12 @@ class Stage:
     config: str | None  # configs/<config>.toml; None = the best of A/B/C, decided at run time
     policy: str | None = None  # eval: hub id; None = the config's own hub_repo
     n_action_steps: int | None = None
+    rename_map: dict | None = None
 
 
 STAGES = (
     Stage("smoke", "smoke", "smoke"),
-    Stage("parity", "eval", "a_default", PARITY_POLICY, 1),  # paper protocol: re-plan every action
+    Stage("parity", "eval", "a_default", PARITY_POLICY, 1, LIBERO_TO_SMOLVLA),  # paper protocol: re-plan every action
     Stage("train_a", "train", "a_default"),
     Stage("train_b", "train", "b_lora_r64"),
     Stage("train_c", "train", "c_lora_r8"),

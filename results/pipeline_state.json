@@ -14,15 +14,5 @@
       "steps": 9012
     },
     "done": true
-  },
-  "parity": {
-    "url": "https://huggingface.co/jobs/akshitgupta9162/6b12ac35dccc34da944d4ead",
-    "config": "a_default",
-    "flavor": "l4x1",
-    "timeout": "90m",
-    "launched": "2026-12-04T17:34:06",
-    "status": "ERROR",
-    "pull_retries": 2,
-    "job_id": "6b12ac35dccc34da944d4ead"
   }
 }

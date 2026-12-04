@@ -70,7 +70,8 @@ def render_train_cmd(cfg: RunConfig) -> list[str]:
 
 
 def render_eval_cmd(
-    policy_path: str, seed: int, n_episodes: int = 10, n_action_steps: int | None = None, batch_size: int = 1
+    policy_path: str, seed: int, n_episodes: int = 10, n_action_steps: int | None = None, batch_size: int = 1,
+    rename_map: dict[str, str] | None = None,
 ) -> list[str]:
     argv = [
         "lerobot-eval",
@@ -83,6 +84,8 @@ def render_eval_cmd(
     ]
     if n_action_steps is not None:
         argv.append(f"--policy.n_action_steps={n_action_steps}")
+    if rename_map:  # simulator camera keys -> the policy's own input names
+        argv.append(f"--rename_map={json.dumps(rename_map)}")
     return argv
 
 

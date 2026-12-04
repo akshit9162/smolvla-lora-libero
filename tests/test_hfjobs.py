@@ -51,3 +51,16 @@ def test_bf16_reaches_accelerator():
 def test_token_prefers_environment(monkeypatch):
     monkeypatch.setenv("HF_TOKEN", "from-env")
     assert run_kernel.hf_token() == "from-env"
+
+
+def test_parity_eval_maps_libero_cameras(tmp_path: Path):
+    from vlaexp.pipeline import LIBERO_TO_SMOLVLA, STAGES
+
+    parity = next(s for s in STAGES if s.name == "parity")
+    job = build_hf_job(CFG, "eval", tmp_path, stage="parity", results_repo="user/res", policy_path=parity.policy,
+                       n_action_steps=1, rename_map=parity.rename_map)
+    flag = next(a for a in _plan(job)["eval_argv"] if a.startswith("--rename_map="))
+    assert json.loads(flag.split("=", 1)[1]) == LIBERO_TO_SMOLVLA == {
+        "observation.images.image": "observation.images.camera1",
+        "observation.images.image2": "observation.images.camera2",
+    }

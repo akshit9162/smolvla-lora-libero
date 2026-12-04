@@ -21,7 +21,7 @@ KAGGLE_PROBE = [[bs, p] for bs in (32, 16, 8) for p in ("fp16", "no")]
 
 
 def _plan(cfg: RunConfig, mode: Mode, policy_path: str | None, n_action_steps: int | None, work_root: str,
-          out_root: str, eval_batch_size: int, probe: list) -> dict:
+          out_root: str, eval_batch_size: int, probe: list, rename_map: dict | None = None) -> dict:
     if mode == "eval" and not policy_path:
         raise ValueError("eval mode needs policy_path")
     if mode == "train" and cfg.steps <= 0:
@@ -40,7 +40,7 @@ def _plan(cfg: RunConfig, mode: Mode, policy_path: str | None, n_action_steps: i
         "probe": probe,
         "train_argv": train_argv,
         "eval_argv": render_eval_cmd(policy_path or cfg.hub_repo, seed=0, n_action_steps=n_action_steps,
-                                     batch_size=eval_batch_size),
+                                     batch_size=eval_batch_size, rename_map=rename_map),
     }
 
 
@@ -87,9 +87,10 @@ class HfJob:
 
 
 def build_hf_job(cfg: RunConfig, mode: Mode, out_root: Path, stage: str, results_repo: str,
-                 policy_path: str | None = None, n_action_steps: int | None = None) -> HfJob:
+                 policy_path: str | None = None, n_action_steps: int | None = None,
+                 rename_map: dict | None = None) -> HfJob:
     """Write a self-contained uv script for `hf jobs uv run`; outputs land in `results_repo/<stage>/`."""
-    plan = _plan(cfg, mode, policy_path, n_action_steps, "/tmp/work", "/tmp/work/out", 10, HF_PROBE)
+    plan = _plan(cfg, mode, policy_path, n_action_steps, "/tmp/work", "/tmp/work/out", 10, HF_PROBE, rename_map)
     plan |= {"stage": stage, "results_repo": results_repo}
     flavor, timeout = HF_FLAVOR[mode]
     name = f"smolvla-{stage}".replace("_", "-")

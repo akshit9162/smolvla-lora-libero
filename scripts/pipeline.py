@@ -92,7 +92,7 @@ def launch(api: HfApi, token: str, st, state: dict) -> dict:
         check_group([load_config(CONFIGS / f"{c}.toml") for c in ABC])
     policy = st.policy or (cfg.hub_repo if st.mode == "eval" else None)
     job = build_hf_job(cfg, st.mode, ROOT / "build" / "hf", stage=st.name, results_repo=RESULTS_REPO,
-                       policy_path=policy, n_action_steps=st.n_action_steps)
+                       policy_path=policy, n_action_steps=st.n_action_steps, rename_map=st.rename_map)
     info = api.run_uv_job(str(job.script), image=HF_IMAGE, flavor=job.flavor, timeout=job.timeout,
                           secrets={"HF_TOKEN": token}, name=job.name)
     say(f"{st.name}: launched {info.id} on {job.flavor} ({job.timeout} max) {info.url}")
