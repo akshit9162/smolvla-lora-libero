@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIGS = ROOT / "configs"
 STATE = ROOT / "results" / "pipeline_state.json"
 DOWNLOADS = ROOT / "results" / "hf"
-RESULTS_REPO = "akshitgupta9162/smolvla-lora-libero-results"
+NAMESPACE = "akshitgupta9162"
+RESULTS_REPO = f"{NAMESPACE}/smolvla-lora-libero-results"
 ABC = ("a_default", "b_lora_r64", "c_lora_r8")
 FINAL = {"COMPLETED", "ERROR", "CANCELED", "DELETED"}
 
@@ -43,7 +44,12 @@ def wait(api: HfApi, job_id: str) -> tuple[str, str]:
     """Block until the job ends; returns (stage, status message)."""
     last = None
     while True:
-        status = api.inspect_job(job_id=job_id).status
+        try:
+            status = api.inspect_job(job_id=job_id, namespace=NAMESPACE).status
+        except Exception as e:  # noqa: BLE001  (this network resets TLS to huggingface.co; the job runs on)
+            say(f"  status check failed ({type(e).__name__}); retrying in 60 s")
+            time.sleep(60)
+            continue
         stage = getattr(status.stage, "value", status.stage)  # JobStage enum -> plain str for the state file
         if stage != last:
             say(f"  job {job_id}: {stage}")
@@ -57,7 +63,13 @@ def fetch_outputs(api: HfApi, stage: str, job_id: str) -> Path:
     out = DOWNLOADS / stage
     out.mkdir(parents=True, exist_ok=True)
     # The job's own stdout survives even a timeout kill, when the in-job upload never ran.
-    (out / "job_log.txt").write_text("\n".join(api.fetch_job_logs(job_id=job_id)))
+    for attempt in range(5):
+        try:
+            (out / "job_log.txt").write_text("\n".join(api.fetch_job_logs(job_id=job_id, namespace=NAMESPACE)))
+            break
+        except Exception as e:  # noqa: BLE001
+            say(f"  log fetch failed ({type(e).__name__}), attempt {attempt + 1}/5")
+            time.sleep(30)
     try:
         snapshot_download(RESULTS_REPO, repo_type="dataset", allow_patterns=[f"{stage}/**"], local_dir=DOWNLOADS)
     except Exception as e:  # noqa: BLE001  (repo absent if the job died before its first upload)
