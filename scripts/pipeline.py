@@ -70,10 +70,13 @@ def fetch_outputs(api: HfApi, stage: str, job_id: str) -> Path:
         except Exception as e:  # noqa: BLE001
             say(f"  log fetch failed ({type(e).__name__}), attempt {attempt + 1}/5")
             time.sleep(30)
-    try:
-        snapshot_download(RESULTS_REPO, repo_type="dataset", allow_patterns=[f"{stage}/**"], local_dir=DOWNLOADS)
-    except Exception as e:  # noqa: BLE001  (repo absent if the job died before its first upload)
-        say(f"  no uploaded outputs for {stage} ({type(e).__name__})")
+    for attempt in range(5):
+        try:
+            snapshot_download(RESULTS_REPO, repo_type="dataset", allow_patterns=[f"{stage}/**"], local_dir=DOWNLOADS)
+            break
+        except Exception as e:  # noqa: BLE001  (network reset, or no repo if the job died before uploading)
+            say(f"  outputs download failed ({type(e).__name__}), attempt {attempt + 1}/5")
+            time.sleep(30)
     return out
 
 
