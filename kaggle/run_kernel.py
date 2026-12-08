@@ -18,6 +18,7 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.request
 from pathlib import Path
 
 PLAN = {}  # __PLAN__
@@ -201,6 +202,20 @@ assert n == 2402, n
 """
 
 
+def download(url: str, tries: int = 6, wait_s: int = 30) -> bytes:
+    """GET with retries: package mirrors return 5xx often enough to kill a job at setup."""
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=300) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            if attempt == tries - 1:
+                raise
+            log(f"download failed ({e}); retry {attempt + 1}/{tries - 1} in {wait_s}s")
+            time.sleep(wait_s)
+    raise AssertionError("unreachable")
+
+
 def shallowest_dir(root: Path, name: str) -> Path:
     found = sorted((p for p in root.rglob(name) if p.is_dir()), key=lambda p: len(p.parts))
     if not found:
@@ -253,8 +268,8 @@ def libero_config(pkg: Path) -> str:
 
 
 def setup_libero_plus(uv: list[str], py: str) -> None:
+    import io
     import tarfile
-    import urllib.request
     import zipfile
 
     # Wand (the sensor-noise perturbations) needs ImageMagick's shared library, and the image runs as a
@@ -262,7 +277,7 @@ def setup_libero_plus(uv: list[str], py: str) -> None:
     # within what Ubuntu 24.04's libstdc++ (already loaded by torch) provides.
     mamba = WORK / "mamba"
     mamba.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(MICROMAMBA_URL, timeout=300) as r, tarfile.open(fileobj=r, mode="r|bz2") as tar:
+    with tarfile.open(fileobj=io.BytesIO(download(MICROMAMBA_URL)), mode="r|bz2") as tar:
         for member in tar:
             if member.name == "bin/micromamba":
                 (mamba / "micromamba").write_bytes(tar.extractfile(member).read())

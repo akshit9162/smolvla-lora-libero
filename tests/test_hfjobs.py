@@ -148,3 +148,20 @@ def test_fork_patch_sizes_fog_to_the_image_and_fails_loudly_on_drift(tmp_path: P
 def test_fog_map_size_rule():
     size = lambda h, w: max(256, 1 << (max(h, w) - 1).bit_length())  # noqa: E731
     assert size(256, 256) == 256 and size(360, 360) == 512 and size(128, 128) == 256
+
+
+def test_download_retries_transient_http_errors(monkeypatch, tmp_path: Path):
+    import io
+    import urllib.error
+
+    calls = []
+
+    def fake_urlopen(url, timeout):
+        calls.append(url)
+        if len(calls) < 3:
+            raise urllib.error.HTTPError(url, 503, "Service Unavailable", {}, None)
+        return io.BytesIO(b"ok")
+
+    monkeypatch.setattr(run_kernel.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(run_kernel, "LOG", tmp_path / "log.txt")
+    assert run_kernel.download("https://x", tries=5, wait_s=0) == b"ok" and len(calls) == 3
