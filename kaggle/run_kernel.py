@@ -178,6 +178,27 @@ LIBERO_PLUS_ASSETS_REV = "dd2bd61b7d9a6fef1abc52d606e983b41886a149"
 LIBERO_PLUS_DEPS = ["robosuite==1.4.1", "bddl==1.0.1", "easydict==1.13", "mujoco==3.7.0", "matplotlib==3.10.8",
                     "Wand==0.6.13", "scikit-image==0.25.2", "gym==0.26.2", "future"]
 MICROMAMBA_URL = "https://micro.mamba.pm/api/micromamba/linux-64/latest"
+# Loaded by every Python start in the venv: ImageMagick (and its OpenMP runtime) must be mapped before
+# torch/OpenCV/OpenGL fill the process, or dlopen can fail later and Wand reports "library not found".
+WAND_PRELOAD_PTH = "import os; os.environ.get('MAGICK_HOME') and __import__('wand.api')\n"
+# The eval's own import chain, then the real dlopen error if Wand still cannot load.
+PLUS_IMPORT_CHECK = """
+import ctypes, glob, os, sys
+import torch, cv2, robosuite
+try:
+    from libero.libero.envs import OffScreenRenderEnv
+    from libero.libero import benchmark
+except ImportError as e:
+    for lib in sorted(glob.glob(os.environ['MAGICK_HOME'] + '/lib/libMagickWand*.so*')):
+        try:
+            ctypes.CDLL(lib)
+        except OSError as err:
+            print('dlopen', lib, '->', err)
+    raise
+n = benchmark.get_benchmark_dict()['libero_spatial']().n_tasks
+print('LIBERO-plus spatial variants', n)
+assert n == 2402, n
+"""
 
 
 def shallowest_dir(root: Path, name: str) -> Path:
@@ -213,6 +234,9 @@ def setup_libero_plus(uv: list[str], py: str) -> None:
     run([str(mamba / "micromamba"), "create", "-y", "-q", "-r", str(mamba / "root"), "-p", str(magick),
          "-c", "conda-forge", "imagemagick", "libstdcxx<15"])
     os.environ["MAGICK_HOME"] = str(magick)
+    site = subprocess.run([py, "-c", "import sysconfig; print(sysconfig.get_paths()['purelib'])"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+    Path(site, "zz_wand_preload.pth").write_text(WAND_PRELOAD_PTH)
 
     run([*uv, "pip", "install", "--python", py, *LIBERO_PLUS_DEPS])
     root = WORK / "libero-plus"
@@ -236,10 +260,7 @@ def setup_libero_plus(uv: list[str], py: str) -> None:
     cfg = Path.home() / ".libero" / "config.yaml"
     cfg.parent.mkdir(parents=True, exist_ok=True)
     cfg.write_text(libero_config(pkg))
-    # Same import order as lerobot-eval (torch first), so a C++ ABI clash surfaces here, not mid-eval.
-    run([py, "-c", "import torch, wand.image; from libero.libero import benchmark; "
-                   "n = benchmark.get_benchmark_dict()['libero_spatial']().n_tasks; "
-                   "print('LIBERO-plus spatial variants', n); assert n == 2402, n"])
+    run([py, "-c", PLUS_IMPORT_CHECK])
 
 
 # --- checkpoint mirroring ---------------------------------------------------------------

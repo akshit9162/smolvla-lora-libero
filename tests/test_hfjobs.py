@@ -112,3 +112,9 @@ def test_libero_config_points_at_the_fork(tmp_path: Path):
     cfg = run_kernel.libero_config(pkg)
     assert f"assets: {pkg}/assets" in cfg and f"init_states: {pkg}/init_files" in cfg
     assert f"datasets: {pkg.parent}/datasets" in cfg
+
+
+def test_wand_preload_hook_runs_only_with_magick_home(tmp_path: Path):
+    line = run_kernel.WAND_PRELOAD_PTH
+    assert line.startswith("import ") and "\n" not in line.strip()  # .pth: one executable line
+    assert "MAGICK_HOME" in line and "wand.api" in line

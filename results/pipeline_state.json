@@ -110,5 +110,16 @@
     "status": "COMPLETED",
     "success": 0.51,
     "done": true
+  },
+  "plus_smoke": {
+    "job_id": "6b178a52d4e4160c762055af",
+    "url": "https://huggingface.co/jobs/akshitgupta9162/6b178a52d4e4160c762055af",
+    "config": "a_default",
+    "flavor": "l4x1",
+    "timeout": "90m",
+    "launched": "2026-12-08T10:10:48",
+    "status": "COMPLETED",
+    "success": 1.0,
+    "done": true
   }
 }
