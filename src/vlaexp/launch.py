@@ -15,7 +15,7 @@ Mode = Literal["smoke", "train", "eval"]
 HF_IMAGE = "huggingface/lerobot-gpu@sha256:cf77ae9d66e80a887e78ccc4291256b0ac835c03212b6f39c8b91c5e2b055d7c"
 # Hardware and the hard kill time per mode; the timeouts are what bound the bill.
 HF_FLAVOR = {"smoke": ("a100-large", "75m"), "train": ("a100-large", "2h"), "eval": ("l4x1", "90m"),
-             "eval_long": ("l4x1", "2h")}  # LIBERO-plus: one episode per variant, run serially
+             "eval_long": ("l4x1", "3h")}  # LIBERO-plus: serial episodes; glass blur is a per-pixel Python loop
 HF_PRICE_PER_HOUR = {"a100-large": 2.50, "l4x1": 0.80}
 HF_PROBE = [[64, "bf16"], [32, "bf16"], [16, "bf16"]]  # A100: bf16 is safe, so probe batch size only
 KAGGLE_PROBE = [[bs, p] for bs in (32, 16, 8) for p in ("fp16", "no")]

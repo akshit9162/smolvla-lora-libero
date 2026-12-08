@@ -80,7 +80,7 @@ def test_plus_job_runs_sampled_variants_serially_with_more_time(tmp_path: Path):
                        n_action_steps=st.n_action_steps, env_type=st.env_type, task_ids=plus_task_ids(),
                        n_episodes=st.n_episodes, long=True)
     plan = _plan(job)
-    assert (job.flavor, job.timeout) == ("l4x1", "2h") and plan["env_type"] == "libero_plus"
+    assert (job.flavor, job.timeout) == ("l4x1", "3h") and plan["env_type"] == "libero_plus"
     argv = plan["eval_argv"]
     assert "--env.type=libero_plus" in argv and "--eval.batch_size=1" in argv and "--eval.n_episodes=1" in argv
     ids = next(a for a in argv if a.startswith("--env.task_ids="))
@@ -128,3 +128,23 @@ def test_numpy2_patch_rewrites_removed_aliases(tmp_path: Path):
     assert f.read_text() == ("a = np.empty((2, 2), dtype=np.float64)\nb = np.nan + np.inf\n"
                              "c = np.float64(1)\nd = np.complex128\n")
     assert n == 4
+
+
+def test_fork_patch_sizes_fog_to_the_image_and_fails_loudly_on_drift(tmp_path: Path):
+    import pytest
+
+    f = tmp_path / "libero" / "libero" / "envs" / "env_wrapper.py"
+    f.parent.mkdir(parents=True)
+    f.write_text("    x += c[0] * plasma_fractal(wibbledecay=c[1])[:height_x, :weight_x][..., np.newaxis]\n"
+                 "    x = cv2.imdecode(np.fromstring(x.make_blob(), np.uint8),\n")
+    run_kernel.patch_libero_plus_fork(tmp_path)
+    src = f.read_text()
+    assert "plasma_fractal(mapsize=max(256, 1 << (max(height_x, weight_x) - 1).bit_length()), wibbledecay=c[1])" in src
+    assert "np.frombuffer(x.make_blob(), np.uint8)" in src
+    with pytest.raises(SystemExit, match="fork changed"):
+        run_kernel.patch_libero_plus_fork(tmp_path)  # already patched: the expected text is gone
+
+
+def test_fog_map_size_rule():
+    size = lambda h, w: max(256, 1 << (max(h, w) - 1).bit_length())  # noqa: E731
+    assert size(256, 256) == 256 and size(360, 360) == 512 and size(128, 128) == 256

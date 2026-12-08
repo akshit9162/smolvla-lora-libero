@@ -41,7 +41,7 @@ def test_stages_run_in_plan_order():
     # chunk 1 is eval of the best run itself (paper protocol), so only 10 and 50 are new evals
     assert [s.name for s in STAGES] == [
         "smoke", "parity", "train_a", "train_b", "train_c", "eval_a", "eval_b", "eval_c", "chunk_10", "chunk_50",
-        "plus_smoke", "plus_a", "pi05", "plus_pi05", "plus_b", "plus_c", "plus_a_c50", "eval_b_c10", "eval_c_c10",
+        "plus_smoke", "plus_a", "pi05", "plus_pi05", "plus_b", "plus_c", "plus_parity", "eval_b_c10", "eval_c_c10",
     ]
 
 
@@ -50,7 +50,7 @@ def test_worst_case_spend_fits_cap():
     first = STAGES[: [s.name for s in STAGES].index("chunk_50") + 1]
     assert worst_case_cost(first) <= 30.0
     robustness = [s for s in STAGES if s not in first]
-    assert worst_case_cost(robustness) <= 15.0  # what is left of the HF credit after the first pass
+    assert worst_case_cost(robustness) <= 17.0  # HF credit left after the first pass: $18.49
 
 
 def test_plus_stages_share_the_committed_sample():
@@ -60,7 +60,7 @@ def test_plus_stages_share_the_committed_sample():
     assert len(ids) == 210 == len(set(ids)) and ids == sorted(ids)
     plus = [s for s in STAGES if s.env_type == "libero_plus"]
     assert {s.name for s in plus} >= {"plus_a", "plus_b", "plus_c", "plus_pi05"}
-    assert all(s.n_action_steps == 10 for s in plus if s.name in ("plus_a", "plus_b", "plus_c", "plus_pi05"))
+    assert all(s.n_action_steps == 10 for s in plus if s.name != "plus_smoke")
     assert all(s.n_episodes == 1 for s in plus if s.name != "plus_smoke")
 
 

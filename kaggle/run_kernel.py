@@ -226,6 +226,26 @@ def patch_numpy2(root: Path) -> int:
     return total
 
 
+# Exact-text fixes to the fork's sensor-noise code, which assumes 256-pixel images and NumPy 1.
+_FORK_FIXES = {
+    # The fog noise map is a fixed 256x256; size it to the image (same map at 256, cropped 512 at 360).
+    "plasma_fractal(wibbledecay=c[1])[:height_x, :weight_x]":
+        "plasma_fractal(mapsize=max(256, 1 << (max(height_x, weight_x) - 1).bit_length()), wibbledecay=c[1])"
+        "[:height_x, :weight_x]",
+    "np.fromstring(x.make_blob(), np.uint8)": "np.frombuffer(x.make_blob(), np.uint8)",
+}
+
+
+def patch_libero_plus_fork(root: Path) -> None:
+    f = root / "libero" / "libero" / "envs" / "env_wrapper.py"
+    src = f.read_text()
+    for old, new in _FORK_FIXES.items():
+        if src.count(old) != 1:
+            raise SystemExit(f"LIBERO-plus fork changed: expected one '{old}' in {f}")
+        src = src.replace(old, new)
+    f.write_text(src)
+
+
 def libero_config(pkg: Path) -> str:
     """~/.libero/config.yaml pointing LIBERO-plus at its own assets, BDDL files and init states."""
     return (f"assets: {pkg}/assets\nbddl_files: {pkg}/bddl_files\n"
@@ -261,6 +281,7 @@ def setup_libero_plus(uv: list[str], py: str) -> None:
     run(["git", "clone", "-q", LIBERO_PLUS_REPO, str(root)])
     run(["git", "-C", str(root), "checkout", "-q", LIBERO_PLUS_SHA])
     log(f"patched {patch_numpy2(root / 'libero')} NumPy-1-only aliases in the LIBERO-plus fork")
+    patch_libero_plus_fork(root)
     run([*uv, "pip", "install", "--python", py, "--no-deps", "-e", str(root)])
     run([*uv, "pip", "uninstall", "--python", py, "hf-libero"], check=False)  # `import libero` -> the fork
     os.environ["PYTHONPATH"] = str(root)  # the fork is a namespace package; the editable install alone misses it

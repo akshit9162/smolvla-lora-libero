@@ -56,7 +56,7 @@ STAGES = (
     Stage("plus_pi05", "eval", "a_default", PI05_POLICY, 10, env_type="libero_plus", n_episodes=1, extras=("pi",)),
     Stage("plus_b", "eval", "b_lora_r64", None, 10, env_type="libero_plus", n_episodes=1),
     Stage("plus_c", "eval", "c_lora_r8", None, 10, env_type="libero_plus", n_episodes=1),
-    Stage("plus_a_c50", "eval", "a_default", None, 50, env_type="libero_plus", n_episodes=1),
+    Stage("plus_parity", "eval", "a_default", PARITY_POLICY, 10, LIBERO_TO_SMOLVLA, "libero_plus", 1),
     # LIBERO baselines at the same re-planning rate, so each LIBERO-plus drop compares like with like.
     Stage("eval_b_c10", "eval", "b_lora_r64", None, 10),
     Stage("eval_c_c10", "eval", "c_lora_r8", None, 10),

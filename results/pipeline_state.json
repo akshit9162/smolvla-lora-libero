@@ -122,23 +122,13 @@
     "success": 1.0,
     "done": true
   },
-  "plus_parity": {
+  "plus_parity_c1_partial": {
     "job_id": "6b178f59ee3e16bc21b4f50b",
-    "status": "TIMEOUT (2h, killed)",
-    "done": false,
-    "dropped": true,
-    "partial": {
-      "episodes": 110,
-      "successes": 0,
-      "n_action_steps": 1,
-      "mean_episode_s": 61.4,
-      "categories": {
-        "Background Textures": 30,
-        "Robot Initial States": 30,
-        "Camera Viewpoints": 30,
-        "Language Instructions": 20
-      }
-    },
-    "note": "public lerobot/smolvla_libero: 0/110 on LIBERO-plus at n_action_steps=1; unexplained, stage dropped from the plan"
+    "status": "killed at the 2h timeout",
+    "n_action_steps": 1,
+    "episodes": 110,
+    "successes": 42,
+    "mean_episode_s": 61.4,
+    "note": "first 110 sampled variants (Background, Initial state, Camera x30; Language x20). An earlier '0/110' was a log-parsing bug."
   }
 }
