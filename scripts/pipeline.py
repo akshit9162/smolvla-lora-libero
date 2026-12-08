@@ -8,6 +8,7 @@ automatic retries, so the bill stays under the worst case printed at start.
 import argparse
 import json
 import time
+import uuid
 from pathlib import Path
 
 from huggingface_hub import HfApi, get_token, snapshot_download
@@ -86,6 +87,32 @@ def success_rate(eval_info: Path) -> float:
     return sum(episodes) / len(episodes)
 
 
+def submit_once(api, script: str, wait_s: int = 60, attempts: int = 6, **kw):
+    """run_uv_job that survives connection resets without ever submitting the same stage twice.
+
+    Every attempt carries a unique label; after a failure the job list is checked for it, because the
+    reset may have come after the job was created.
+    """
+    tag = uuid.uuid4().hex
+    for attempt in range(attempts):
+        try:
+            return api.run_uv_job(script, labels={"launch": tag}, **kw)
+        except Exception as e:  # noqa: BLE001
+            say(f"  launch attempt {attempt + 1} failed ({type(e).__name__}); checking whether the job was created")
+            time.sleep(wait_s)
+            for _ in range(attempts):
+                try:
+                    found = list(api.list_jobs(labels={"launch": tag}, namespace=NAMESPACE))
+                    break
+                except Exception:  # noqa: BLE001
+                    time.sleep(wait_s)
+            else:
+                raise
+            if found:
+                return found[0]
+    raise SystemExit("could not launch the job after repeated connection failures")
+
+
 def launch(api: HfApi, token: str, st, state: dict) -> dict:
     cfg_name = st.config or pick_best({state[f"eval_{c[0]}"]["config"]: state[f"eval_{c[0]}"]["success"] for c in ABC})
     cfg = load_config(CONFIGS / f"{cfg_name}.toml")
@@ -97,8 +124,8 @@ def launch(api: HfApi, token: str, st, state: dict) -> dict:
                        env_type=st.env_type, n_episodes=st.n_episodes, extras=st.extras,
                        task_ids=plus_task_ids(st.plus_ids) if st.env_type == "libero_plus" else None,
                        long=st.flavor_key == "eval_long")
-    info = api.run_uv_job(str(job.script), image=HF_IMAGE, flavor=job.flavor, timeout=job.timeout,
-                          secrets={"HF_TOKEN": token}, name=job.name)
+    info = submit_once(api, str(job.script), image=HF_IMAGE, flavor=job.flavor, timeout=job.timeout,
+                       secrets={"HF_TOKEN": token}, name=job.name)
     say(f"{st.name}: launched {info.id} on {job.flavor} ({job.timeout} max) {info.url}")
     return {"job_id": info.id, "url": info.url, "config": cfg_name, "flavor": job.flavor,
             "timeout": job.timeout, "launched": time.strftime("%Y-%m-%dT%H:%M:%S")}
