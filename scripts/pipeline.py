@@ -14,7 +14,8 @@ from huggingface_hub import HfApi, get_token, snapshot_download
 
 from vlaexp.config import check_group, load_config
 from vlaexp.launch import HF_IMAGE, build_hf_job
-from vlaexp.pipeline import STAGES, apply_budget, image_pull_failed, parse_smoke_log, pick_best, step_budget, worst_case_cost
+from vlaexp.pipeline import (STAGES, apply_budget, image_pull_failed, parse_smoke_log, pick_best, plus_task_ids,
+                             step_budget, worst_case_cost)
 from vlaexp.results import parse_eval_info
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,7 +93,10 @@ def launch(api: HfApi, token: str, st, state: dict) -> dict:
         check_group([load_config(CONFIGS / f"{c}.toml") for c in ABC])
     policy = st.policy or (cfg.hub_repo if st.mode == "eval" else None)
     job = build_hf_job(cfg, st.mode, ROOT / "build" / "hf", stage=st.name, results_repo=RESULTS_REPO,
-                       policy_path=policy, n_action_steps=st.n_action_steps, rename_map=st.rename_map)
+                       policy_path=policy, n_action_steps=st.n_action_steps, rename_map=st.rename_map,
+                       env_type=st.env_type, n_episodes=st.n_episodes, extras=st.extras,
+                       task_ids=plus_task_ids(st.plus_ids) if st.env_type == "libero_plus" else None,
+                       long=st.flavor_key == "eval_long")
     info = api.run_uv_job(str(job.script), image=HF_IMAGE, flavor=job.flavor, timeout=job.timeout,
                           secrets={"HF_TOKEN": token}, name=job.name)
     say(f"{st.name}: launched {info.id} on {job.flavor} ({job.timeout} max) {info.url}")
@@ -102,18 +106,20 @@ def launch(api: HfApi, token: str, st, state: dict) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cap", type=float, default=30.0, help="USD; refuse to start if the worst case exceeds it")
+    ap.add_argument("--cap", type=float, default=15.0,
+                    help="USD; refuse to start if the pending stages' worst case exceeds it")
     ap.add_argument("--until", help="stop after this stage")
     args = ap.parse_args()
 
-    worst = worst_case_cost()
-    say(f"worst-case bill for all stages: ${worst:.2f} (cap ${args.cap:.2f})")
+    state = load_state()
+    pending = [s for s in STAGES if not state.get(s.name, {}).get("done")]
+    worst = worst_case_cost(pending)
+    say(f"worst-case bill for the {len(pending)} pending stages: ${worst:.2f} (cap ${args.cap:.2f})")
     if worst > args.cap:
         raise SystemExit("worst case exceeds the cap; shorten timeouts in vlaexp.launch.HF_FLAVOR")
     api, token = HfApi(), get_token()
     if not token:
         raise SystemExit("not logged in: run `uvx hf auth login`")
-    state = load_state()
 
     for st in STAGES:
         rec = state.setdefault(st.name, {})

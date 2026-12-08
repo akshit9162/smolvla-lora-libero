@@ -71,17 +71,19 @@ def render_train_cmd(cfg: RunConfig) -> list[str]:
 
 def render_eval_cmd(
     policy_path: str, seed: int, n_episodes: int = 10, n_action_steps: int | None = None, batch_size: int = 1,
-    rename_map: dict[str, str] | None = None,
+    rename_map: dict[str, str] | None = None, env_type: str = "libero", task_ids: list[int] | None = None,
 ) -> list[str]:
     argv = [
         "lerobot-eval",
         f"--policy.path={policy_path}",
-        "--env.type=libero",
+        f"--env.type={env_type}",
         f"--env.task={SUITE}",
         f"--eval.n_episodes={n_episodes}",
         f"--eval.batch_size={batch_size}",  # parallel envs per task
         f"--seed={seed}",
     ]
+    if task_ids is not None:  # LIBERO-plus: registry indices of the sampled variants
+        argv.append(f"--env.task_ids=[{','.join(map(str, task_ids))}]")
     if n_action_steps is not None:
         argv.append(f"--policy.n_action_steps={n_action_steps}")
     if rename_map:  # simulator camera keys -> the policy's own input names

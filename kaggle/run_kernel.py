@@ -140,6 +140,10 @@ def run(argv: list[str], check: bool = True) -> tuple[int, str]:
     return code, "".join(chunks)
 
 
+def lerobot_spec(commit: str, extras: list[str]) -> str:
+    return f"lerobot[{','.join(['smolvla', 'libero', 'peft', *extras])}] @ git+https://github.com/huggingface/lerobot@{commit}"
+
+
 def setup() -> None:
     os.environ["MUJOCO_GL"] = "egl"
     token = hf_token()
@@ -149,7 +153,7 @@ def setup() -> None:
         raise SystemExit("HF_TOKEN is required to mirror checkpoints and upload results; attach the secret")
     # LeRobot needs Python >= 3.12; Kaggle's image may be older, so use a uv-managed 3.12 venv.
     # --torch-backend=auto picks the torch CUDA build that matches the machine's driver.
-    pkg = f"lerobot[smolvla,libero,peft] @ git+https://github.com/huggingface/lerobot@{PLAN['lerobot_commit']}"
+    pkg = lerobot_spec(PLAN["lerobot_commit"], PLAN.get("extras", []))
     uv = [shutil.which("uv")] if shutil.which("uv") else [sys.executable, "-m", "uv"]
     if uv[0] == sys.executable:  # Kaggle: no uv, and huggingface_hub may be missing
         run([sys.executable, "-m", "pip", "install", "-q", "uv", "huggingface_hub"])
@@ -159,9 +163,83 @@ def setup() -> None:
     # Fail now, not after a silent CPU fallback that looks like a slow but successful probe.
     run([str(VENV / "bin" / "python"), "-c",
          "import torch; assert torch.cuda.is_available(), 'CUDA unavailable'; print('GPU', torch.cuda.get_device_name())"])
+    if PLAN.get("env_type") == "libero_plus":
+        setup_libero_plus(uv, str(VENV / "bin" / "python"))
+        return
     # hf-libero asks where to keep datasets on its first import and dies on EOF in a headless job.
     # Answer "n" (package defaults) once here, which writes ~/.libero/config.yaml for every later import.
     subprocess.run([str(VENV / "bin" / "python"), "-c", "import libero.libero"], input="n\n", text=True, check=True)
+
+
+# Pins from LeRobot's docker/Dockerfile.sim (libero_plus_native stage) at the pinned commit.
+LIBERO_PLUS_REPO = "https://github.com/sylvestf/LIBERO-plus.git"
+LIBERO_PLUS_SHA = "4976dc30028e805ff8094b55501d532c48fec182"
+LIBERO_PLUS_ASSETS_REV = "dd2bd61b7d9a6fef1abc52d606e983b41886a149"
+LIBERO_PLUS_DEPS = ["robosuite==1.4.1", "bddl==1.0.1", "easydict==1.13", "mujoco==3.7.0", "matplotlib==3.10.8",
+                    "Wand==0.6.13", "scikit-image==0.25.2", "gym==0.26.2", "future"]
+MICROMAMBA_URL = "https://micro.mamba.pm/api/micromamba/linux-64/latest"
+
+
+def shallowest_dir(root: Path, name: str) -> Path:
+    found = sorted((p for p in root.rglob(name) if p.is_dir()), key=lambda p: len(p.parts))
+    if not found:
+        raise SystemExit(f"no '{name}' directory under {root}")
+    return found[0]
+
+
+def libero_config(pkg: Path) -> str:
+    """~/.libero/config.yaml pointing LIBERO-plus at its own assets, BDDL files and init states."""
+    return (f"assets: {pkg}/assets\nbddl_files: {pkg}/bddl_files\n"
+            f"datasets: {pkg.parent}/datasets\ninit_states: {pkg}/init_files\n")
+
+
+def setup_libero_plus(uv: list[str], py: str) -> None:
+    import tarfile
+    import urllib.request
+    import zipfile
+
+    # Wand (the sensor-noise perturbations) needs ImageMagick's shared library, and the image runs as a
+    # non-root user without apt. conda-forge into a user prefix instead; libstdcxx<15 keeps its C++ ABI
+    # within what Ubuntu 24.04's libstdc++ (already loaded by torch) provides.
+    mamba = WORK / "mamba"
+    mamba.mkdir(parents=True, exist_ok=True)
+    with urllib.request.urlopen(MICROMAMBA_URL, timeout=300) as r, tarfile.open(fileobj=r, mode="r|bz2") as tar:
+        for member in tar:
+            if member.name == "bin/micromamba":
+                (mamba / "micromamba").write_bytes(tar.extractfile(member).read())
+                break
+    (mamba / "micromamba").chmod(0o755)
+    magick = WORK / "magick"
+    run([str(mamba / "micromamba"), "create", "-y", "-q", "-r", str(mamba / "root"), "-p", str(magick),
+         "-c", "conda-forge", "imagemagick", "libstdcxx<15"])
+    os.environ["MAGICK_HOME"] = str(magick)
+
+    run([*uv, "pip", "install", "--python", py, *LIBERO_PLUS_DEPS])
+    root = WORK / "libero-plus"
+    run(["git", "clone", "-q", LIBERO_PLUS_REPO, str(root)])
+    run(["git", "-C", str(root), "checkout", "-q", LIBERO_PLUS_SHA])
+    run([*uv, "pip", "install", "--python", py, "--no-deps", "-e", str(root)])
+    run([*uv, "pip", "uninstall", "--python", py, "hf-libero"], check=False)  # `import libero` -> the fork
+    os.environ["PYTHONPATH"] = str(root)  # the fork is a namespace package; the editable install alone misses it
+
+    from huggingface_hub import hf_hub_download
+
+    dl = WORK / "plus-dl"
+    zip_path = hf_hub_download("Sylvest/LIBERO-plus", "assets.zip", repo_type="dataset",
+                               revision=LIBERO_PLUS_ASSETS_REV, local_dir=str(dl))
+    with zipfile.ZipFile(zip_path) as zf:
+        zf.extractall(dl / "x")
+    Path(zip_path).unlink()
+    pkg = root / "libero" / "libero"
+    shutil.move(str(shallowest_dir(dl / "x", "assets")), str(pkg / "assets"))  # scene XMLs resolve inside the package
+    shutil.rmtree(dl, ignore_errors=True)
+    cfg = Path.home() / ".libero" / "config.yaml"
+    cfg.parent.mkdir(parents=True, exist_ok=True)
+    cfg.write_text(libero_config(pkg))
+    # Same import order as lerobot-eval (torch first), so a C++ ABI clash surfaces here, not mid-eval.
+    run([py, "-c", "import torch, wand.image; from libero.libero import benchmark; "
+                   "n = benchmark.get_benchmark_dict()['libero_spatial']().n_tasks; "
+                   "print('LIBERO-plus spatial variants', n); assert n == 2402, n"])
 
 
 # --- checkpoint mirroring ---------------------------------------------------------------

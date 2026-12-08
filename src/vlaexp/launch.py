@@ -14,14 +14,17 @@ Mode = Literal["smoke", "train", "eval"]
 # LeRobot commit is still installed into its own venv, so the image only supplies system libraries.
 HF_IMAGE = "huggingface/lerobot-gpu@sha256:cf77ae9d66e80a887e78ccc4291256b0ac835c03212b6f39c8b91c5e2b055d7c"
 # Hardware and the hard kill time per mode; the timeouts are what bound the bill.
-HF_FLAVOR = {"smoke": ("a100-large", "75m"), "train": ("a100-large", "2h"), "eval": ("l4x1", "90m")}
+HF_FLAVOR = {"smoke": ("a100-large", "75m"), "train": ("a100-large", "2h"), "eval": ("l4x1", "90m"),
+             "eval_long": ("l4x1", "2h")}  # LIBERO-plus: one episode per variant, run serially
 HF_PRICE_PER_HOUR = {"a100-large": 2.50, "l4x1": 0.80}
 HF_PROBE = [[64, "bf16"], [32, "bf16"], [16, "bf16"]]  # A100: bf16 is safe, so probe batch size only
 KAGGLE_PROBE = [[bs, p] for bs in (32, 16, 8) for p in ("fp16", "no")]
 
 
 def _plan(cfg: RunConfig, mode: Mode, policy_path: str | None, n_action_steps: int | None, work_root: str,
-          out_root: str, eval_batch_size: int, probe: list, rename_map: dict | None = None) -> dict:
+          out_root: str, eval_batch_size: int, probe: list, rename_map: dict | None = None,
+          env_type: str = "libero", task_ids: list[int] | None = None, n_episodes: int = 10,
+          extras: tuple[str, ...] = ()) -> dict:
     if mode == "eval" and not policy_path:
         raise ValueError("eval mode needs policy_path")
     if mode == "train" and cfg.steps <= 0:
@@ -38,9 +41,13 @@ def _plan(cfg: RunConfig, mode: Mode, policy_path: str | None, n_action_steps: i
         "output_dir": output_dir,
         "mirror_repo": f"{cfg.hub_repo}-ckpt-{h}",  # an edited config never resumes another's checkpoint
         "probe": probe,
+        "env_type": env_type,
+        "extras": list(extras),
         "train_argv": train_argv,
-        "eval_argv": render_eval_cmd(policy_path or cfg.hub_repo, seed=0, n_action_steps=n_action_steps,
-                                     batch_size=eval_batch_size, rename_map=rename_map),
+        # batch_size counts parallel envs of one task, so it can't exceed that task's episodes.
+        "eval_argv": render_eval_cmd(policy_path or cfg.hub_repo, seed=0, n_episodes=n_episodes,
+                                     n_action_steps=n_action_steps, batch_size=min(eval_batch_size, n_episodes),
+                                     rename_map=rename_map, env_type=env_type, task_ids=task_ids),
     }
 
 
@@ -88,10 +95,12 @@ class HfJob:
 
 def build_hf_job(cfg: RunConfig, mode: Mode, out_root: Path, stage: str, results_repo: str,
                  policy_path: str | None = None, n_action_steps: int | None = None,
-                 rename_map: dict | None = None) -> HfJob:
+                 rename_map: dict | None = None, env_type: str = "libero", task_ids: list[int] | None = None,
+                 n_episodes: int = 10, extras: tuple[str, ...] = (), long: bool = False) -> HfJob:
     """Write a self-contained uv script for `hf jobs uv run`; outputs land in `results_repo/<stage>/`."""
-    plan = _plan(cfg, mode, policy_path, n_action_steps, "/tmp/work", "/tmp/work/out", 10, HF_PROBE, rename_map)
+    plan = _plan(cfg, mode, policy_path, n_action_steps, "/tmp/work", "/tmp/work/out", 10, HF_PROBE, rename_map,
+                 env_type, task_ids, n_episodes, extras)
     plan |= {"stage": stage, "results_repo": results_repo}
-    flavor, timeout = HF_FLAVOR[mode]
+    flavor, timeout = HF_FLAVOR["eval_long" if long else mode]
     name = f"smolvla-{stage}".replace("_", "-")
     return HfJob(_write_script(plan, out_root / f"{name}.py"), flavor, timeout, name)

@@ -1,0 +1,1478 @@
+{
+ "fork_sha": "4976dc30028e805ff8094b55501d532c48fec182",
+ "suite": "libero_spatial",
+ "per_cell": 3,
+ "seed": 0,
+ "variants": [
+  {
+   "task_id": 12,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_table_22"
+  },
+  {
+   "task_id": 24,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_tb_22"
+  },
+  {
+   "task_id": 27,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_tb_7"
+  },
+  {
+   "task_id": 31,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_table_13"
+  },
+  {
+   "task_id": 45,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_table_27"
+  },
+  {
+   "task_id": 55,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_tb_12"
+  },
+  {
+   "task_id": 87,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_table_4"
+  },
+  {
+   "task_id": 90,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_table_8"
+  },
+  {
+   "task_id": 91,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_table_9"
+  },
+  {
+   "task_id": 110,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_tb_12"
+  },
+  {
+   "task_id": 112,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_tb_15"
+  },
+  {
+   "task_id": 116,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_tb_2"
+  },
+  {
+   "task_id": 122,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_table_12"
+  },
+  {
+   "task_id": 125,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_table_3"
+  },
+  {
+   "task_id": 126,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_table_7"
+  },
+  {
+   "task_id": 128,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_table_10"
+  },
+  {
+   "task_id": 129,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_table_12"
+  },
+  {
+   "task_id": 131,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_table_3"
+  },
+  {
+   "task_id": 145,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_table_27"
+  },
+  {
+   "task_id": 156,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_tb_17"
+  },
+  {
+   "task_id": 162,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_tb_23"
+  },
+  {
+   "task_id": 177,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_table_2"
+  },
+  {
+   "task_id": 187,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_table_9"
+  },
+  {
+   "task_id": 202,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_tb_9"
+  },
+  {
+   "task_id": 207,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_table_14"
+  },
+  {
+   "task_id": 209,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_table_18"
+  },
+  {
+   "task_id": 224,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_tb_1"
+  },
+  {
+   "task_id": 245,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_table_14"
+  },
+  {
+   "task_id": 251,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_table_3"
+  },
+  {
+   "task_id": 252,
+   "category": "Background Textures",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_table_4"
+  },
+  {
+   "task_id": 259,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_11"
+  },
+  {
+   "task_id": 269,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_231"
+  },
+  {
+   "task_id": 270,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_241"
+  },
+  {
+   "task_id": 294,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_132"
+  },
+  {
+   "task_id": 309,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_302"
+  },
+  {
+   "task_id": 312,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_332"
+  },
+  {
+   "task_id": 335,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_153"
+  },
+  {
+   "task_id": 341,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_233"
+  },
+  {
+   "task_id": 358,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_433"
+  },
+  {
+   "task_id": 364,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_164"
+  },
+  {
+   "task_id": 368,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_214"
+  },
+  {
+   "task_id": 376,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_384"
+  },
+  {
+   "task_id": 388,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_65"
+  },
+  {
+   "task_id": 390,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_105"
+  },
+  {
+   "task_id": 421,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_445"
+  },
+  {
+   "task_id": 429,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_116"
+  },
+  {
+   "task_id": 433,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_196"
+  },
+  {
+   "task_id": 456,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_476"
+  },
+  {
+   "task_id": 462,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_117"
+  },
+  {
+   "task_id": 472,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_337"
+  },
+  {
+   "task_id": 478,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_407"
+  },
+  {
+   "task_id": 498,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_198"
+  },
+  {
+   "task_id": 502,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_238"
+  },
+  {
+   "task_id": 511,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_328"
+  },
+  {
+   "task_id": 533,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_119"
+  },
+  {
+   "task_id": 543,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_249"
+  },
+  {
+   "task_id": 545,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_269"
+  },
+  {
+   "task_id": 588,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_310"
+  },
+  {
+   "task_id": 596,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_390"
+  },
+  {
+   "task_id": 602,
+   "category": "Robot Initial States",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_450"
+  },
+  {
+   "task_id": 610,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_11_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 611,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_13_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 613,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_15_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 629,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_19_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 634,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_22_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 635,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_22_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 664,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_33_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 679,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_41_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 681,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_42_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 690,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_135_0_0_initstate_0"
+  },
+  {
+   "task_id": 698,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_8_8_initstate_0"
+  },
+  {
+   "task_id": 731,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_59_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 738,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_144_0_0_initstate_0"
+  },
+  {
+   "task_id": 751,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_10_352_initstate_0"
+  },
+  {
+   "task_id": 768,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_68_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 797,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_350_352_initstate_0"
+  },
+  {
+   "task_id": 798,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_350_354_initstate_0"
+  },
+  {
+   "task_id": 819,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_295_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 829,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_161_0_0_initstate_0"
+  },
+  {
+   "task_id": 834,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_166_0_0_initstate_0"
+  },
+  {
+   "task_id": 864,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_311_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 880,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_0_0_180_0_0_initstate_0"
+  },
+  {
+   "task_id": 899,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_322_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 905,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_325_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 914,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_181_0_0_initstate_0"
+  },
+  {
+   "task_id": 939,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_335_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 945,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_343_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 952,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_196_0_0_initstate_0"
+  },
+  {
+   "task_id": 967,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_346_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 979,
+   "category": "Camera Viewpoints",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_355_15_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 990,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_7_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1003,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_22_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1015,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_36_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1035,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_7_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1054,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_40_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1058,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_46_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1071,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_17_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1079,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_32_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1084,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_40_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1105,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_20_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1110,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_26_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1126,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_44_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1139,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_11_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1153,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_30_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1167,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_48_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1180,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_20_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1181,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_21_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1187,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_29_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1214,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_16_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1235,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_37_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1239,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_41_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1249,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_3_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1258,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_15_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1263,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_21_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1300,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_20_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1317,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_39_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1319,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_42_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1331,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_5_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1332,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_6_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1357,
+   "category": "Language Instructions",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_33_view_0_0_100_0_0_initstate_0"
+  },
+  {
+   "task_id": 1377,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_6"
+  },
+  {
+   "task_id": 1384,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_14"
+  },
+  {
+   "task_id": 1387,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_17"
+  },
+  {
+   "task_id": 1425,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_29"
+  },
+  {
+   "task_id": 1428,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_36"
+  },
+  {
+   "task_id": 1438,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_49"
+  },
+  {
+   "task_id": 1450,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_14"
+  },
+  {
+   "task_id": 1461,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_30"
+  },
+  {
+   "task_id": 1473,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_49"
+  },
+  {
+   "task_id": 1487,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_19"
+  },
+  {
+   "task_id": 1496,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_39"
+  },
+  {
+   "task_id": 1501,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_46"
+  },
+  {
+   "task_id": 1513,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_11"
+  },
+  {
+   "task_id": 1522,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_20"
+  },
+  {
+   "task_id": 1544,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_49"
+  },
+  {
+   "task_id": 1555,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_13"
+  },
+  {
+   "task_id": 1562,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_20"
+  },
+  {
+   "task_id": 1581,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_49"
+  },
+  {
+   "task_id": 1583,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_1"
+  },
+  {
+   "task_id": 1594,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_16"
+  },
+  {
+   "task_id": 1611,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_45"
+  },
+  {
+   "task_id": 1617,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_2"
+  },
+  {
+   "task_id": 1622,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_7"
+  },
+  {
+   "task_id": 1646,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_38"
+  },
+  {
+   "task_id": 1671,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_27"
+  },
+  {
+   "task_id": 1673,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_29"
+  },
+  {
+   "task_id": 1679,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_43"
+  },
+  {
+   "task_id": 1688,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_6"
+  },
+  {
+   "task_id": 1707,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_29"
+  },
+  {
+   "task_id": 1720,
+   "category": "Sensor Noise",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_46"
+  },
+  {
+   "task_id": 1732,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_add_18"
+  },
+  {
+   "task_id": 1739,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_add_25"
+  },
+  {
+   "task_id": 1742,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_add_28"
+  },
+  {
+   "task_id": 1779,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_add_25"
+  },
+  {
+   "task_id": 1790,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_level1_sample1"
+  },
+  {
+   "task_id": 1792,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_level1_sample3"
+  },
+  {
+   "task_id": 1810,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_add_12"
+  },
+  {
+   "task_id": 1813,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_add_16"
+  },
+  {
+   "task_id": 1834,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_level1_sample2"
+  },
+  {
+   "task_id": 1854,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_add_14"
+  },
+  {
+   "task_id": 1861,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_add_23"
+  },
+  {
+   "task_id": 1866,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_add_28"
+  },
+  {
+   "task_id": 1902,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_level3_sample3"
+  },
+  {
+   "task_id": 1904,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_level4_sample1"
+  },
+  {
+   "task_id": 1910,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_level5_sample3"
+  },
+  {
+   "task_id": 1912,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_add_10"
+  },
+  {
+   "task_id": 1915,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_add_15"
+  },
+  {
+   "task_id": 1945,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_level5_sample2"
+  },
+  {
+   "task_id": 1955,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_add_18"
+  },
+  {
+   "task_id": 1960,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_add_23"
+  },
+  {
+   "task_id": 1988,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_level4_sample4"
+  },
+  {
+   "task_id": 2000,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_add_16"
+  },
+  {
+   "task_id": 2029,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 5,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_level5_sample1"
+  },
+  {
+   "task_id": 2031,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_level5_sample3"
+  },
+  {
+   "task_id": 2038,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_add_18"
+  },
+  {
+   "task_id": 2056,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_level2_sample2"
+  },
+  {
+   "task_id": 2058,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_level2_sample4"
+  },
+  {
+   "task_id": 2069,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_add_12"
+  },
+  {
+   "task_id": 2074,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_add_19"
+  },
+  {
+   "task_id": 2105,
+   "category": "Objects Layout",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_level4_sample4"
+  },
+  {
+   "task_id": 2112,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_light_11"
+  },
+  {
+   "task_id": 2118,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_light_17"
+  },
+  {
+   "task_id": 2119,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_light_18"
+  },
+  {
+   "task_id": 2157,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_light_14"
+  },
+  {
+   "task_id": 2186,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_light_40"
+  },
+  {
+   "task_id": 2196,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_from",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_light_5"
+  },
+  {
+   "task_id": 2227,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_light_33"
+  },
+  {
+   "task_id": 2235,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_light_41"
+  },
+  {
+   "task_id": 2245,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_light_9"
+  },
+  {
+   "task_id": 2254,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_light_24"
+  },
+  {
+   "task_id": 2262,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_light_35"
+  },
+  {
+   "task_id": 2271,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_light_44"
+  },
+  {
+   "task_id": 2277,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_light_11"
+  },
+  {
+   "task_id": 2278,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_light_15"
+  },
+  {
+   "task_id": 2280,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_light_37"
+  },
+  {
+   "task_id": 2285,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_light_39"
+  },
+  {
+   "task_id": 2288,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_light_50"
+  },
+  {
+   "task_id": 2290,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_light_8"
+  },
+  {
+   "task_id": 2306,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_light_42"
+  },
+  {
+   "task_id": 2311,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_light_50"
+  },
+  {
+   "task_id": 2312,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_light_6"
+  },
+  {
+   "task_id": 2320,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_light_16"
+  },
+  {
+   "task_id": 2335,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 4,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_light_33"
+  },
+  {
+   "task_id": 2337,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_light_36"
+  },
+  {
+   "task_id": 2356,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_light_19"
+  },
+  {
+   "task_id": 2370,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_light_39"
+  },
+  {
+   "task_id": 2380,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_light_8"
+  },
+  {
+   "task_id": 2381,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 1,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_light_1"
+  },
+  {
+   "task_id": 2387,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 3,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_light_2"
+  },
+  {
+   "task_id": 2388,
+   "category": "Light Conditions",
+   "base_task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "difficulty": 2,
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_light_20"
+  }
+ ]
+}

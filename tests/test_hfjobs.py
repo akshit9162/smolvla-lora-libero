@@ -64,3 +64,51 @@ def test_parity_eval_maps_libero_cameras(tmp_path: Path):
         "observation.images.image": "observation.images.camera1",
         "observation.images.image2": "observation.images.camera2",
     }
+
+
+def _stage(name):
+    from vlaexp.pipeline import STAGES
+
+    return next(s for s in STAGES if s.name == name)
+
+
+def test_plus_job_runs_sampled_variants_serially_with_more_time(tmp_path: Path):
+    from vlaexp.pipeline import plus_task_ids
+
+    st = _stage("plus_a")
+    job = build_hf_job(CFG, "eval", tmp_path, stage=st.name, results_repo="user/res", policy_path="user/a",
+                       n_action_steps=st.n_action_steps, env_type=st.env_type, task_ids=plus_task_ids(),
+                       n_episodes=st.n_episodes, long=True)
+    plan = _plan(job)
+    assert (job.flavor, job.timeout) == ("l4x1", "2h") and plan["env_type"] == "libero_plus"
+    argv = plan["eval_argv"]
+    assert "--env.type=libero_plus" in argv and "--eval.batch_size=1" in argv and "--eval.n_episodes=1" in argv
+    ids = next(a for a in argv if a.startswith("--env.task_ids="))
+    assert len(ids.split(",")) == 210
+
+
+def test_pi05_job_installs_pi_extra_and_replans_every_10(tmp_path: Path):
+    st = _stage("pi05")
+    job = build_hf_job(CFG, "eval", tmp_path, stage=st.name, results_repo="user/res", policy_path=st.policy,
+                       n_action_steps=st.n_action_steps, extras=st.extras)
+    plan = _plan(job)
+    assert plan["extras"] == ["pi"] and st.policy == "lerobot/pi05_libero_finetuned_v044"
+    assert "--policy.n_action_steps=10" in plan["eval_argv"]
+    assert not any(a.startswith("--rename_map") for a in plan["eval_argv"])  # pi05 reads image/image2 as-is
+
+
+def test_kernel_installs_requested_extras():
+    assert run_kernel.lerobot_spec("abc", ["pi"]) == (
+        "lerobot[smolvla,libero,peft,pi] @ git+https://github.com/huggingface/lerobot@abc")
+
+
+def test_plus_assets_dir_is_the_shallowest_match(tmp_path: Path):
+    (tmp_path / "LIBERO-plus" / "assets" / "scenes" / "assets").mkdir(parents=True)
+    assert run_kernel.shallowest_dir(tmp_path, "assets") == tmp_path / "LIBERO-plus" / "assets"
+
+
+def test_libero_config_points_at_the_fork(tmp_path: Path):
+    pkg = tmp_path / "libero-plus" / "libero" / "libero"
+    cfg = run_kernel.libero_config(pkg)
+    assert f"assets: {pkg}/assets" in cfg and f"init_states: {pkg}/init_files" in cfg
+    assert f"datasets: {pkg.parent}/datasets" in cfg

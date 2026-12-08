@@ -41,12 +41,26 @@ def test_stages_run_in_plan_order():
     # chunk 1 is eval of the best run itself (paper protocol), so only 10 and 50 are new evals
     assert [s.name for s in STAGES] == [
         "smoke", "parity", "train_a", "train_b", "train_c", "eval_a", "eval_b", "eval_c", "chunk_10", "chunk_50",
+        "plus_smoke", "plus_parity", "plus_a", "plus_b", "plus_c", "plus_a_c50", "pi05", "plus_pi05",
     ]
 
 
 def test_worst_case_spend_fits_cap():
     # every job is killed at its timeout, so the sum of timeouts x hourly price bounds the bill
-    assert worst_case_cost(STAGES) <= 30.0
+    first = STAGES[: [s.name for s in STAGES].index("chunk_50") + 1]
+    assert worst_case_cost(first) <= 30.0
+    robustness = [s for s in STAGES if s not in first]
+    assert worst_case_cost(robustness) <= 15.0  # what is left of the HF credit after the first pass
+
+
+def test_plus_stages_share_the_committed_sample():
+    from vlaexp.pipeline import plus_task_ids
+
+    ids = plus_task_ids()
+    assert len(ids) == 210 == len(set(ids)) and ids == sorted(ids)
+    plus = [s for s in STAGES if s.env_type == "libero_plus"]
+    assert {s.name for s in plus} >= {"plus_parity", "plus_a", "plus_b", "plus_c", "plus_pi05"}
+    assert all(s.n_episodes == 1 for s in plus if s.name != "plus_smoke")
 
 
 def test_pick_best_prefers_highest_then_first():
