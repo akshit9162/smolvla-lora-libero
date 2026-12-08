@@ -47,15 +47,19 @@ STAGES = (
     Stage("eval_c", "eval", "c_lora_r8", None, 1),
     Stage("chunk_10", "eval", None, None, 10),  # chunk 1 = the best run's own eval above
     Stage("chunk_50", "eval", None, None, 50),
-    # Robustness on LIBERO-plus, plus a current large VLA for scale. Same sampled variants for every model.
+    # Robustness on LIBERO-plus, plus a current large VLA for scale. Same sampled variants for every model,
+    # all re-planning every 10 actions (pi0.5's documented setting; for SmolVLA A on LIBERO it scored within
+    # noise of every-action re-planning at a third of the time, which the serial LIBERO-plus runs need).
     Stage("plus_smoke", "eval", "a_default", None, 1, env_type="libero_plus", n_episodes=1, plus_ids=3),
-    Stage("plus_parity", "eval", "a_default", PARITY_POLICY, 1, LIBERO_TO_SMOLVLA, "libero_plus", 1),
-    Stage("plus_a", "eval", "a_default", None, 1, env_type="libero_plus", n_episodes=1),
-    Stage("plus_b", "eval", "b_lora_r64", None, 1, env_type="libero_plus", n_episodes=1),
-    Stage("plus_c", "eval", "c_lora_r8", None, 1, env_type="libero_plus", n_episodes=1),
-    Stage("plus_a_c50", "eval", "a_default", None, 50, env_type="libero_plus", n_episodes=1),
+    Stage("plus_a", "eval", "a_default", None, 10, env_type="libero_plus", n_episodes=1),
     Stage("pi05", "eval", "a_default", PI05_POLICY, 10, extras=("pi",)),
     Stage("plus_pi05", "eval", "a_default", PI05_POLICY, 10, env_type="libero_plus", n_episodes=1, extras=("pi",)),
+    Stage("plus_b", "eval", "b_lora_r64", None, 10, env_type="libero_plus", n_episodes=1),
+    Stage("plus_c", "eval", "c_lora_r8", None, 10, env_type="libero_plus", n_episodes=1),
+    Stage("plus_a_c50", "eval", "a_default", None, 50, env_type="libero_plus", n_episodes=1),
+    # LIBERO baselines at the same re-planning rate, so each LIBERO-plus drop compares like with like.
+    Stage("eval_b_c10", "eval", "b_lora_r64", None, 10),
+    Stage("eval_c_c10", "eval", "c_lora_r8", None, 10),
 )
 
 

@@ -41,7 +41,7 @@ def test_stages_run_in_plan_order():
     # chunk 1 is eval of the best run itself (paper protocol), so only 10 and 50 are new evals
     assert [s.name for s in STAGES] == [
         "smoke", "parity", "train_a", "train_b", "train_c", "eval_a", "eval_b", "eval_c", "chunk_10", "chunk_50",
-        "plus_smoke", "plus_parity", "plus_a", "plus_b", "plus_c", "plus_a_c50", "pi05", "plus_pi05",
+        "plus_smoke", "plus_a", "pi05", "plus_pi05", "plus_b", "plus_c", "plus_a_c50", "eval_b_c10", "eval_c_c10",
     ]
 
 
@@ -59,7 +59,8 @@ def test_plus_stages_share_the_committed_sample():
     ids = plus_task_ids()
     assert len(ids) == 210 == len(set(ids)) and ids == sorted(ids)
     plus = [s for s in STAGES if s.env_type == "libero_plus"]
-    assert {s.name for s in plus} >= {"plus_parity", "plus_a", "plus_b", "plus_c", "plus_pi05"}
+    assert {s.name for s in plus} >= {"plus_a", "plus_b", "plus_c", "plus_pi05"}
+    assert all(s.n_action_steps == 10 for s in plus if s.name in ("plus_a", "plus_b", "plus_c", "plus_pi05"))
     assert all(s.n_episodes == 1 for s in plus if s.name != "plus_smoke")
 
 

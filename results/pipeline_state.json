@@ -121,5 +121,24 @@
     "status": "COMPLETED",
     "success": 1.0,
     "done": true
+  },
+  "plus_parity": {
+    "job_id": "6b178f59ee3e16bc21b4f50b",
+    "status": "TIMEOUT (2h, killed)",
+    "done": false,
+    "dropped": true,
+    "partial": {
+      "episodes": 110,
+      "successes": 0,
+      "n_action_steps": 1,
+      "mean_episode_s": 61.4,
+      "categories": {
+        "Background Textures": 30,
+        "Robot Initial States": 30,
+        "Camera Viewpoints": 30,
+        "Language Instructions": 20
+      }
+    },
+    "note": "public lerobot/smolvla_libero: 0/110 on LIBERO-plus at n_action_steps=1; unexplained, stage dropped from the plan"
   }
 }
