@@ -118,3 +118,13 @@ def test_wand_preload_hook_runs_only_with_magick_home(tmp_path: Path):
     line = run_kernel.WAND_PRELOAD_PTH
     assert line.startswith("import ") and "\n" not in line.strip()  # .pth: one executable line
     assert "MAGICK_HOME" in line and "wand.api" in line
+
+
+def test_numpy2_patch_rewrites_removed_aliases(tmp_path: Path):
+    f = tmp_path / "libero" / "envs" / "env_wrapper.py"
+    f.parent.mkdir(parents=True)
+    f.write_text("a = np.empty((2, 2), dtype=np.float_)\nb = np.NaN + np.Inf\nc = np.float64(1)\nd = np.complex_\n")
+    n = run_kernel.patch_numpy2(tmp_path)
+    assert f.read_text() == ("a = np.empty((2, 2), dtype=np.float64)\nb = np.nan + np.inf\n"
+                             "c = np.float64(1)\nd = np.complex128\n")
+    assert n == 4

@@ -208,6 +208,24 @@ def shallowest_dir(root: Path, name: str) -> Path:
     return found[0]
 
 
+# Aliases NumPy 2 removed; the LIBERO-plus fork still uses some (np.float_ in the fog perturbation).
+_NUMPY2 = {r"np\.float_\b": "np.float64", r"np\.complex_\b": "np.complex128", r"np\.NaN\b": "np.nan",
+           r"np\.Inf\b": "np.inf", r"np\.bool8\b": "np.bool_"}
+
+
+def patch_numpy2(root: Path) -> int:
+    """Rewrite removed NumPy aliases in every .py file under root; returns the number of replacements."""
+    total = 0
+    for f in root.rglob("*.py"):
+        src = out = f.read_text()
+        for pattern, new in _NUMPY2.items():
+            out, n = re.subn(pattern, new, out)
+            total += n
+        if out != src:
+            f.write_text(out)
+    return total
+
+
 def libero_config(pkg: Path) -> str:
     """~/.libero/config.yaml pointing LIBERO-plus at its own assets, BDDL files and init states."""
     return (f"assets: {pkg}/assets\nbddl_files: {pkg}/bddl_files\n"
@@ -242,6 +260,7 @@ def setup_libero_plus(uv: list[str], py: str) -> None:
     root = WORK / "libero-plus"
     run(["git", "clone", "-q", LIBERO_PLUS_REPO, str(root)])
     run(["git", "-C", str(root), "checkout", "-q", LIBERO_PLUS_SHA])
+    log(f"patched {patch_numpy2(root / 'libero')} NumPy-1-only aliases in the LIBERO-plus fork")
     run([*uv, "pip", "install", "--python", py, "--no-deps", "-e", str(root)])
     run([*uv, "pip", "uninstall", "--python", py, "hf-libero"], check=False)  # `import libero` -> the fork
     os.environ["PYTHONPATH"] = str(root)  # the fork is a namespace package; the editable install alone misses it
