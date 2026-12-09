@@ -130,5 +130,93 @@
     "successes": 42,
     "mean_episode_s": 61.4,
     "note": "first 110 sampled variants (Background, Initial state, Camera x30; Language x20). An earlier '0/110' was a log-parsing bug."
+  },
+  "plus_a": {
+    "job_id": "6b18169d6c859043115131ea",
+    "url": "https://huggingface.co/jobs/akshitgupta9162/6b18169d6c859043115131ea",
+    "config": "a_default",
+    "flavor": "l4x1",
+    "timeout": "3h",
+    "launched": "2026-12-08T20:09:25",
+    "status": "COMPLETED",
+    "success": 0.18095238095238095,
+    "done": true
+  },
+  "pi05": {
+    "job_id": "6b183c806c8590431151d9ec",
+    "url": "https://huggingface.co/jobs/akshitgupta9162/6b183c806c8590431151d9ec",
+    "config": "a_default",
+    "flavor": "l4x1",
+    "timeout": "90m",
+    "launched": "2026-12-08T22:51:04",
+    "status": "COMPLETED",
+    "success": 0.98,
+    "done": true
+  },
+  "plus_pi05": {
+    "job_id": "6b1843ae6c8590431151fdd7",
+    "url": "https://huggingface.co/jobs/akshitgupta9162/6b1843ae6c8590431151fdd7",
+    "config": "a_default",
+    "flavor": "l4x1",
+    "timeout": "3h",
+    "launched": "2026-12-08T23:21:42",
+    "status": "COMPLETED",
+    "success": 0.9428571428571428,
+    "done": true
+  },
+  "plus_b": {
+    "job_id": "6b185aaa126924c4c8514402",
+    "url": "https://huggingface.co/jobs/akshitgupta9162/6b185aaa126924c4c8514402",
+    "config": "b_lora_r64",
+    "flavor": "l4x1",
+    "timeout": "3h",
+    "launched": "2026-12-09T00:59:46",
+    "status": "COMPLETED",
+    "success": 0.09523809523809523,
+    "done": true
+  },
+  "plus_c": {
+    "job_id": "6b187ec6126924c4c851a815",
+    "url": "https://huggingface.co/jobs/akshitgupta9162/6b187ec6126924c4c851a815",
+    "config": "c_lora_r8",
+    "flavor": "l4x1",
+    "timeout": "3h",
+    "launched": "2026-12-09T03:33:50",
+    "status": "COMPLETED",
+    "success": 0.01904761904761905,
+    "done": true
+  },
+  "plus_parity": {
+    "job_id": "6b18cb9d6c85904311532359",
+    "url": "https://huggingface.co/jobs/akshitgupta9162/6b18cb9d6c85904311532359",
+    "config": "a_default",
+    "flavor": "l4x1",
+    "timeout": "3h",
+    "launched": "2026-12-09T09:01:41",
+    "status": "COMPLETED",
+    "success": 0.40476190476190477,
+    "done": true
+  },
+  "eval_b_c10": {
+    "job_id": "6b18e60b126924c4c8523f2e",
+    "url": "https://huggingface.co/jobs/akshitgupta9162/6b18e60b126924c4c8523f2e",
+    "config": "b_lora_r64",
+    "flavor": "l4x1",
+    "timeout": "90m",
+    "launched": "2026-12-09T10:54:27",
+    "status": "COMPLETED",
+    "success": 0.55,
+    "done": true
+  },
+  "eval_c_c10": {
+    "job_id": "6b18ebe16c85904311536076",
+    "url": "https://huggingface.co/jobs/akshitgupta9162/6b18ebe16c85904311536076",
+    "config": "c_lora_r8",
+    "flavor": "l4x1",
+    "timeout": "90m",
+    "launched": "2026-12-09T11:19:21",
+    "status": "COMPLETED",
+    "success": 0.41,
+    "done": true
   }
 }

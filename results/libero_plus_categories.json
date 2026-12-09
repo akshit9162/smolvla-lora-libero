@@ -1,0 +1,152 @@
+{
+  "\u03c00.5": {
+    "Background Textures": [
+      29,
+      30
+    ],
+    "Camera Viewpoints": [
+      26,
+      30
+    ],
+    "Language Instructions": [
+      29,
+      30
+    ],
+    "Light Conditions": [
+      30,
+      30
+    ],
+    "Objects Layout": [
+      27,
+      30
+    ],
+    "Robot Initial States": [
+      28,
+      30
+    ],
+    "Sensor Noise": [
+      29,
+      30
+    ]
+  },
+  "SmolVLA public": {
+    "Background Textures": [
+      17,
+      30
+    ],
+    "Camera Viewpoints": [
+      10,
+      30
+    ],
+    "Language Instructions": [
+      7,
+      30
+    ],
+    "Light Conditions": [
+      21,
+      30
+    ],
+    "Objects Layout": [
+      8,
+      30
+    ],
+    "Robot Initial States": [
+      11,
+      30
+    ],
+    "Sensor Noise": [
+      11,
+      30
+    ]
+  },
+  "A full FT": {
+    "Background Textures": [
+      12,
+      30
+    ],
+    "Camera Viewpoints": [
+      4,
+      30
+    ],
+    "Language Instructions": [
+      0,
+      30
+    ],
+    "Light Conditions": [
+      9,
+      30
+    ],
+    "Objects Layout": [
+      5,
+      30
+    ],
+    "Robot Initial States": [
+      5,
+      30
+    ],
+    "Sensor Noise": [
+      3,
+      30
+    ]
+  },
+  "B LoRA r64": {
+    "Background Textures": [
+      5,
+      30
+    ],
+    "Camera Viewpoints": [
+      2,
+      30
+    ],
+    "Language Instructions": [
+      1,
+      30
+    ],
+    "Light Conditions": [
+      2,
+      30
+    ],
+    "Objects Layout": [
+      6,
+      30
+    ],
+    "Robot Initial States": [
+      3,
+      30
+    ],
+    "Sensor Noise": [
+      1,
+      30
+    ]
+  },
+  "C LoRA r8": {
+    "Background Textures": [
+      3,
+      30
+    ],
+    "Camera Viewpoints": [
+      0,
+      30
+    ],
+    "Language Instructions": [
+      0,
+      30
+    ],
+    "Light Conditions": [
+      1,
+      30
+    ],
+    "Objects Layout": [
+      0,
+      30
+    ],
+    "Robot Initial States": [
+      0,
+      30
+    ],
+    "Sensor Noise": [
+      0,
+      30
+    ]
+  }
+}

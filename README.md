@@ -12,6 +12,10 @@ action-chunk execution length matter at test time?
   LeRobot's default), while each episode gets ~3× faster.
 - Our harness scores the public `lerobot/smolvla_libero` checkpoint at **77 %** against the paper's 90 %, so
   absolute numbers here are ~13 points below the paper's protocol; see [§1](#1-harness-parity).
+- On LIBERO-Plus (camera, lighting, background, layout, language and sensor-noise variants of the same tasks),
+  every SmolVLA run collapses: our default fine-tune falls from 72 % to **18 %**, LoRA r = 8 to **2 %**, and the
+  public checkpoint to **40 %**. π0.5 scores **98 %** on the clean suite and **94 %** on the variants. See
+  [§4](#4-robustness-libero-plus).
 
 All numbers come from `results/` (`results/summary.md`, `results/pipeline_state.json`), not typed by hand.
 
@@ -92,6 +96,47 @@ or execute the whole 50-action chunk (LeRobot default). Best run = A.
 Chunk 10 is within noise of chunk 1 at a third of the inference cost. Chunk 50 is clearly worse, so evaluating
 SmolVLA with LeRobot's default `n_action_steps` alone under-reports it by ~26 points on this suite.
 
+## 4. Robustness: LIBERO-Plus
+
+[LIBERO-Plus](https://github.com/sylvestf/LIBERO-plus) perturbs the LIBERO tasks along seven axes. Its Spatial
+suite has 2,402 variants; we evaluate a stratified sample of 210 (3 per category × base task, seed 0,
+`configs/libero_plus_sample.json`), one episode each, at `n_action_steps` = 10 on an L4. The same 210 variants
+are used for every model, so the comparison between models is paired.
+
+| Model | Background | Camera | Language | Light | Layout | Initial state | Noise | All 210 (95 % CI) |
+|---|---|---|---|---|---|---|---|---|
+| π0.5 (`lerobot/pi05_libero_finetuned_v044`) | 29/30 | 26/30 | 29/30 | 30/30 | 27/30 | 28/30 | 29/30 | 94 % (90–97) |
+| SmolVLA public (`lerobot/smolvla_libero`) | 17/30 | 10/30 | 7/30 | 21/30 | 8/30 | 11/30 | 11/30 | 40 % (34–47) |
+| A: default fine-tune | 12/30 | 4/30 | 0/30 | 9/30 | 5/30 | 5/30 | 3/30 | 18 % (13–24) |
+| B: LoRA r = 64 | 5/30 | 2/30 | 1/30 | 2/30 | 6/30 | 3/30 | 1/30 | 10 % (6–14) |
+| C: LoRA r = 8 | 3/30 | 0/30 | 0/30 | 1/30 | 0/30 | 0/30 | 0/30 | 2 % (1–5) |
+
+The same models on the clean suite at `n_action_steps` = 10 (100 episodes each): π0.5 98 %, A 72 %, B 55 %,
+C 41 %.
+
+- The recipe ranking from §2 holds, and the gaps widen: A keeps a quarter of its clean success, B a sixth, and C
+  almost nothing.
+- Our fine-tune scores 0/30 on rephrased instructions while succeeding on the original sentences, which
+  suggests it keys on the exact strings. The public checkpoint, trained for many more steps (the paper reports
+  100 k against our 9 k), gets 7/30.
+- Language, camera and layout are the hardest categories for SmolVLA; lighting and background the easiest.
+- π0.5 loses 4 points. On this benchmark, the gap between it and SmolVLA is much larger off the training
+  distribution than on it.
+- Each category cell is 30 episodes, so a cell's 95 % interval is about ±15 points. Read single cells as
+  direction, not size.
+
+LIBERO-Plus needed two fixes to run on current NumPy: its fog noise used `np.float_` (removed in NumPy 2) and a
+256-pixel fog map that cannot be broadcast onto our 360-pixel frames. `kaggle/run_kernel.py` patches both at
+install time and refuses to run if the fork's code has changed.
+
+## 5. Where this sits
+
+SmolVLA was chosen because a full fine-tune fits in about an A100-hour, which is the budget this study is about.
+It is a 0.45 B model from 2025. π0.5, built on the 3 B PaliGemma VLM, is the current-generation baseline here,
+and it nearly saturates clean LIBERO-Spatial (98 %). Clean LIBERO no longer separates strong models;
+the perturbed variants do. The useful result of this repository is therefore the comparison between budget
+recipes, and the robustness gap they leave, rather than any absolute score.
+
 ## How to read the results
 
 - Each success rate is over 100 episodes; a 95 % Wilson interval at 80 % is roughly ±8 points. **Overlapping
@@ -110,8 +155,8 @@ it if restarted, and uploads its log and `eval_info.json` to a private results d
 
 ```bash
 uv sync
-uv run pytest -q                    # 43 tests, < 1 s
-uv run python scripts/pipeline.py   # smoke -> parity -> train A/B/C -> eval A/B/C -> chunk 10/50
+uv run pytest -q                    # 63 tests, < 1 s
+uv run python scripts/pipeline.py   # smoke -> parity -> train A/B/C -> eval A/B/C -> chunk 10/50 -> LIBERO-Plus + π0.5
 ```
 
 `scripts/pipeline.py` prints the worst-case bill first (every job killed at its timeout: $25.32) and refuses to
