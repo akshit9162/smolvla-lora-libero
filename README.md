@@ -1,5 +1,7 @@
 # SmolVLA on LIBERO: full fine-tuning vs LoRA on a free GPU
 
+[![CI](https://github.com/akshit9162/smolvla-lora-libero/actions/workflows/ci.yml/badge.svg)](https://github.com/akshit9162/smolvla-lora-libero/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Question.** On a small, fixed compute budget (≈ 1.2 A100-hours per run, under $15 for the whole study), how does
 LeRobot's default SmolVLA fine-tune compare with LoRA at two ranks on LIBERO-Spatial, and how much does the
 action-chunk execution length matter at test time?
