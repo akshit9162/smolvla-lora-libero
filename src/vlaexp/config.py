@@ -70,8 +70,14 @@ def render_train_cmd(cfg: RunConfig) -> list[str]:
 
 
 def render_eval_cmd(
-    policy_path: str, seed: int, n_episodes: int = 10, n_action_steps: int | None = None, batch_size: int = 1,
-    rename_map: dict[str, str] | None = None, env_type: str = "libero", task_ids: list[int] | None = None,
+    policy_path: str,
+    seed: int,
+    n_episodes: int = 10,
+    n_action_steps: int | None = None,
+    batch_size: int = 1,
+    rename_map: dict[str, str] | None = None,
+    env_type: str = "libero",
+    task_ids: list[int] | None = None,
 ) -> list[str]:
     argv = [
         "lerobot-eval",

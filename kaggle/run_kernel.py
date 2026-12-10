@@ -99,7 +99,7 @@ def prune_checkpoints(ckpt_dir: Path) -> None:
             shutil.rmtree(p)
 
 
-def NOT_FOUND_ERRORS() -> tuple[type[Exception], ...]:  # noqa: N802  (lazy: hub lib loads after setup)
+def NOT_FOUND_ERRORS() -> tuple[type[Exception], ...]:
     from huggingface_hub.errors import EntryNotFoundError, RepositoryNotFoundError
 
     return (RepositoryNotFoundError, EntryNotFoundError)
@@ -113,7 +113,7 @@ def hf_token() -> str | None:
         from kaggle_secrets import UserSecretsClient  # only exists on Kaggle
 
         return UserSecretsClient().get_secret("HF_TOKEN")
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         log(f"HF_TOKEN secret not available ({e})")
         return None
 
@@ -162,8 +162,14 @@ def setup() -> None:
     run([*uv, "pip", "install", "--python", str(VENV / "bin" / "python"), "--torch-backend=auto", pkg])
     os.environ["PATH"] = f"{VENV / 'bin'}{os.pathsep}{os.environ['PATH']}"  # lerobot-train / lerobot-eval
     # Fail now, not after a silent CPU fallback that looks like a slow but successful probe.
-    run([str(VENV / "bin" / "python"), "-c",
-         "import torch; assert torch.cuda.is_available(), 'CUDA unavailable'; print('GPU', torch.cuda.get_device_name())"])
+    run(
+        [
+            str(VENV / "bin" / "python"),
+            "-c",
+            "import torch; assert torch.cuda.is_available(), 'CUDA unavailable'; "
+            "print('GPU', torch.cuda.get_device_name())",
+        ]
+    )
     if PLAN.get("env_type") == "libero_plus":
         setup_libero_plus(uv, str(VENV / "bin" / "python"))
         return
@@ -176,8 +182,17 @@ def setup() -> None:
 LIBERO_PLUS_REPO = "https://github.com/sylvestf/LIBERO-plus.git"
 LIBERO_PLUS_SHA = "4976dc30028e805ff8094b55501d532c48fec182"
 LIBERO_PLUS_ASSETS_REV = "dd2bd61b7d9a6fef1abc52d606e983b41886a149"
-LIBERO_PLUS_DEPS = ["robosuite==1.4.1", "bddl==1.0.1", "easydict==1.13", "mujoco==3.7.0", "matplotlib==3.10.8",
-                    "Wand==0.6.13", "scikit-image==0.25.2", "gym==0.26.2", "future"]
+LIBERO_PLUS_DEPS = [
+    "robosuite==1.4.1",
+    "bddl==1.0.1",
+    "easydict==1.13",
+    "mujoco==3.7.0",
+    "matplotlib==3.10.8",
+    "Wand==0.6.13",
+    "scikit-image==0.25.2",
+    "gym==0.26.2",
+    "future",
+]
 MICROMAMBA_URL = "https://micro.mamba.pm/api/micromamba/linux-64/latest"
 # Loaded by every Python start in the venv: ImageMagick (and its OpenMP runtime) must be mapped before
 # torch/OpenCV/OpenGL fill the process, or dlopen can fail later and Wand reports "library not found".
@@ -208,7 +223,7 @@ def download(url: str, tries: int = 6, wait_s: int = 30) -> bytes:
         try:
             with urllib.request.urlopen(url, timeout=300) as r:
                 return r.read()
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             if attempt == tries - 1:
                 raise
             log(f"download failed ({e}); retry {attempt + 1}/{tries - 1} in {wait_s}s")
@@ -224,8 +239,13 @@ def shallowest_dir(root: Path, name: str) -> Path:
 
 
 # Aliases NumPy 2 removed; the LIBERO-plus fork still uses some (np.float_ in the fog perturbation).
-_NUMPY2 = {r"np\.float_\b": "np.float64", r"np\.complex_\b": "np.complex128", r"np\.NaN\b": "np.nan",
-           r"np\.Inf\b": "np.inf", r"np\.bool8\b": "np.bool_"}
+_NUMPY2 = {
+    r"np\.float_\b": "np.float64",
+    r"np\.complex_\b": "np.complex128",
+    r"np\.NaN\b": "np.nan",
+    r"np\.Inf\b": "np.inf",
+    r"np\.bool8\b": "np.bool_",
+}
 
 
 def patch_numpy2(root: Path) -> int:
@@ -244,9 +264,10 @@ def patch_numpy2(root: Path) -> int:
 # Exact-text fixes to the fork's sensor-noise code, which assumes 256-pixel images and NumPy 1.
 _FORK_FIXES = {
     # The fog noise map is a fixed 256x256; size it to the image (same map at 256, cropped 512 at 360).
-    "plasma_fractal(wibbledecay=c[1])[:height_x, :weight_x]":
+    "plasma_fractal(wibbledecay=c[1])[:height_x, :weight_x]": (
         "plasma_fractal(mapsize=max(256, 1 << (max(height_x, weight_x) - 1).bit_length()), wibbledecay=c[1])"
-        "[:height_x, :weight_x]",
+        "[:height_x, :weight_x]"
+    ),
     "np.fromstring(x.make_blob(), np.uint8)": "np.frombuffer(x.make_blob(), np.uint8)",
 }
 
@@ -263,8 +284,10 @@ def patch_libero_plus_fork(root: Path) -> None:
 
 def libero_config(pkg: Path) -> str:
     """~/.libero/config.yaml pointing LIBERO-plus at its own assets, BDDL files and init states."""
-    return (f"assets: {pkg}/assets\nbddl_files: {pkg}/bddl_files\n"
-            f"datasets: {pkg.parent}/datasets\ninit_states: {pkg}/init_files\n")
+    return (
+        f"assets: {pkg}/assets\nbddl_files: {pkg}/bddl_files\n"
+        f"datasets: {pkg.parent}/datasets\ninit_states: {pkg}/init_files\n"
+    )
 
 
 def setup_libero_plus(uv: list[str], py: str) -> None:
@@ -284,11 +307,29 @@ def setup_libero_plus(uv: list[str], py: str) -> None:
                 break
     (mamba / "micromamba").chmod(0o755)
     magick = WORK / "magick"
-    run([str(mamba / "micromamba"), "create", "-y", "-q", "-r", str(mamba / "root"), "-p", str(magick),
-         "-c", "conda-forge", "imagemagick", "libstdcxx<15"])
+    run(
+        [
+            str(mamba / "micromamba"),
+            "create",
+            "-y",
+            "-q",
+            "-r",
+            str(mamba / "root"),
+            "-p",
+            str(magick),
+            "-c",
+            "conda-forge",
+            "imagemagick",
+            "libstdcxx<15",
+        ]
+    )
     os.environ["MAGICK_HOME"] = str(magick)
-    site = subprocess.run([py, "-c", "import sysconfig; print(sysconfig.get_paths()['purelib'])"],
-                          capture_output=True, text=True, check=True).stdout.strip()
+    site = subprocess.run(
+        [py, "-c", "import sysconfig; print(sysconfig.get_paths()['purelib'])"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
     Path(site, "zz_wand_preload.pth").write_text(WAND_PRELOAD_PTH)
 
     run([*uv, "pip", "install", "--python", py, *LIBERO_PLUS_DEPS])
@@ -304,8 +345,9 @@ def setup_libero_plus(uv: list[str], py: str) -> None:
     from huggingface_hub import hf_hub_download
 
     dl = WORK / "plus-dl"
-    zip_path = hf_hub_download("Sylvest/LIBERO-plus", "assets.zip", repo_type="dataset",
-                               revision=LIBERO_PLUS_ASSETS_REV, local_dir=str(dl))
+    zip_path = hf_hub_download(
+        "Sylvest/LIBERO-plus", "assets.zip", repo_type="dataset", revision=LIBERO_PLUS_ASSETS_REV, local_dir=str(dl)
+    )
     with zipfile.ZipFile(zip_path) as zf:
         zf.extractall(dl / "x")
     Path(zip_path).unlink()
@@ -319,6 +361,7 @@ def setup_libero_plus(uv: list[str], py: str) -> None:
 
 
 # --- checkpoint mirroring ---------------------------------------------------------------
+
 
 def _ckpt_dir() -> Path:
     return Path(PLAN["output_dir"]) / "checkpoints"
@@ -374,6 +417,7 @@ def delete_mirror() -> None:
 
 # --- modes ------------------------------------------------------------------------------
 
+
 def train(argv: list[str]) -> str:
     cfg = pull_checkpoint(_total_steps(argv))
     if cfg is not None:
@@ -395,30 +439,45 @@ def smoke() -> None:
     probe_root = f"{WORK}/probe"
     chosen = None
     for bs, precision in PLAN["probe"]:
-        argv = with_overrides(base, {"--steps": "30", "--batch_size": str(bs), "--save_freq": "1000000",
-                                     "--policy.push_to_hub": "false", "--output_dir": f"{probe_root}-{bs}-{precision}",
-                                     "--accelerator.mixed_precision": precision})
+        argv = with_overrides(
+            base,
+            {
+                "--steps": "30",
+                "--batch_size": str(bs),
+                "--save_freq": "1000000",
+                "--policy.push_to_hub": "false",
+                "--output_dir": f"{probe_root}-{bs}-{precision}",
+                "--accelerator.mixed_precision": precision,
+            },
+        )
         code, out = run(argv, check=False)
         shutil.rmtree(f"{probe_root}-{bs}-{precision}", ignore_errors=True)
         if code == 0:
-            chosen = {"batch_size": bs, "mixed_precision": precision,
-                      "steps_per_sec": steps_per_sec(out), "peak_mem_gb": peak_mem_gb(out)}
+            chosen = {
+                "batch_size": bs,
+                "mixed_precision": precision,
+                "steps_per_sec": steps_per_sec(out),
+                "peak_mem_gb": peak_mem_gb(out),
+            }
             break
         log(f"probe failed: batch {bs}, mixed_precision {precision}")
     log("PROBE " + json.dumps(chosen))
     if not chosen:
         raise SystemExit("no batch size / precision combination trained")
 
-    argv = with_overrides(base, {"--batch_size": str(chosen["batch_size"]),
-                                 "--accelerator.mixed_precision": chosen["mixed_precision"]})
+    argv = with_overrides(
+        base, {"--batch_size": str(chosen["batch_size"]), "--accelerator.mixed_precision": chosen["mixed_precision"]}
+    )
     out = train(with_overrides(argv, {"--steps": "100"}))
     log(f"THROUGHPUT steps_per_sec={steps_per_sec(out)} peak_mem_gb={peak_mem_gb(out)}")
     # Resume check in the hard case: a fresh session has only the hub mirror, not the local symlinks.
     shutil.rmtree(PLAN["output_dir"], ignore_errors=True)
     train(with_overrides(argv, {"--steps": "200"}))
-    eval_argv = with_overrides(PLAN["eval_argv"], {"--policy.path": f"{PLAN['output_dir']}/checkpoints/last/pretrained_model",
-                                                    "--eval.n_episodes": "1"})
-    run(eval_argv + [f"--output_dir={OUT}/eval_smoke"])
+    eval_argv = with_overrides(
+        PLAN["eval_argv"],
+        {"--policy.path": f"{PLAN['output_dir']}/checkpoints/last/pretrained_model", "--eval.n_episodes": "1"},
+    )
+    run([*eval_argv, f"--output_dir={OUT}/eval_smoke"])
     log("SMOKE OK")
 
 
@@ -430,8 +489,13 @@ def publish_outputs() -> None:
 
     api = HfApi()
     api.create_repo(PLAN["results_repo"], repo_type="dataset", private=True, exist_ok=True)
-    api.upload_folder(folder_path=str(OUT), path_in_repo=PLAN["stage"], repo_id=PLAN["results_repo"],
-                      repo_type="dataset", ignore_patterns=["**/videos/**", "*.mp4"])
+    api.upload_folder(
+        folder_path=str(OUT),
+        path_in_repo=PLAN["stage"],
+        repo_id=PLAN["results_repo"],
+        repo_type="dataset",
+        ignore_patterns=["**/videos/**", "*.mp4"],
+    )
 
 
 def main() -> None:

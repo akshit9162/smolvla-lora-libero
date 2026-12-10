@@ -35,15 +35,17 @@ def summarize(runs: dict[str, Path]) -> list[dict]:
         for key, ours in (("n_success", k), ("n_episodes", n)):
             if overall.get(key) is not None and overall[key] != ours:
                 raise ValueError(f"{run}: {key} in file is {overall[key]}, per-episode list gives {ours}")
-        rows.append({
-            "run": run,
-            "n": n,
-            "successes": k,
-            "success_pc": 100 * k / n,
-            "ci95": wilson(k, n),
-            "per_task_pc": {t: 100 * sum(e) / len(e) for t, e in tasks.items()},
-            "eval_ep_s": overall.get("eval_ep_s"),
-        })
+        rows.append(
+            {
+                "run": run,
+                "n": n,
+                "successes": k,
+                "success_pc": 100 * k / n,
+                "ci95": wilson(k, n),
+                "per_task_pc": {t: 100 * sum(e) / len(e) for t, e in tasks.items()},
+                "eval_ep_s": overall.get("eval_ep_s"),
+            }
+        )
     return rows
 
 
@@ -55,8 +57,8 @@ def to_markdown(rows: list[dict]) -> str:
         lines.append(f"| {r['run']} | {r['n']} | {r['success_pc']:.1f} | {100 * lo:.1f}–{100 * hi:.1f} | {sec} |")
     tasks = sorted({t for r in rows for t in r["per_task_pc"]})
     if tasks:
-        lines += ["", "| run | " + " | ".join(t.split("/")[-1] for t in tasks) + " |",
-                  "|---|" + "---|" * len(tasks)]
+        lines += ["", "| run | " + " | ".join(t.split("/")[-1] for t in tasks) + " |", "|---|" + "---|" * len(tasks)]
         for r in rows:
-            lines.append(f"| {r['run']} | " + " | ".join(f"{r['per_task_pc'].get(t, float('nan')):.0f}" for t in tasks) + " |")
+            cells = " | ".join(f"{r['per_task_pc'].get(t, float('nan')):.0f}" for t in tasks)
+            lines.append(f"| {r['run']} | {cells} |")
     return "\n".join(lines) + "\n"

@@ -1,7 +1,7 @@
 [project]
 name = "vlaexp"
 version = "0.1.0"
-description = "Add your description here"
+description = "SmolVLA LoRA fine-tuning on LIBERO, with LIBERO-Plus robustness evals and a pi0.5 baseline"
 readme = "README.md"
 authors = [
     { name = "akshit9162", email = "akshitgupta9162@gmail.com" }
@@ -19,5 +19,26 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "huggingface-hub>=2.5.0",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "RUF"]
+# int(round(x)) is kept on purpose: x is often a NumPy scalar
+ignore = ["RUF046"]
+
+[tool.ruff.lint.per-file-ignores]
+# en dashes are intended in the Markdown tables this module writes
+"src/vlaexp/results.py" = ["RUF001"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+ignore_missing_imports = true

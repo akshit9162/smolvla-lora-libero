@@ -155,7 +155,8 @@ it if restarted, and uploads its log and `eval_info.json` to a private results d
 
 ```bash
 uv sync
-uv run pytest -q                    # 63 tests, < 1 s
+uv run pytest -q                    # 65 tests, < 1 s
+uv run ruff check . && uv run mypy  # lint and types; CI runs both plus the tests
 uv run python scripts/pipeline.py   # smoke -> parity -> train A/B/C -> eval A/B/C -> chunk 10/50 -> LIBERO-Plus + π0.5
 ```
 

@@ -11,13 +11,22 @@ run_kernel = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run_kernel)
 
 CFG = RunConfig(
-    name="a_default", group="abc", lerobot_commit="abc123", seed=1000, steps=13500, batch_size=64,
-    lr=1e-4, scheduler_decay_lr=2.5e-6, precision="bf16", hub_repo="user/smolvla-a-default", save_freq=2000,
+    name="a_default",
+    group="abc",
+    lerobot_commit="abc123",
+    seed=1000,
+    steps=13500,
+    batch_size=64,
+    lr=1e-4,
+    scheduler_decay_lr=2.5e-6,
+    precision="bf16",
+    hub_repo="user/smolvla-a-default",
+    save_freq=2000,
 )
 
 
 def _plan(job) -> dict:
-    line = next(l for l in job.script.read_text().splitlines() if l.startswith("PLAN = "))
+    line = next(ln for ln in job.script.read_text().splitlines() if ln.startswith("PLAN = "))
     return json.loads(line.removeprefix("PLAN = "))
 
 
@@ -32,8 +41,15 @@ def test_train_job_on_a100_with_tmp_paths(tmp_path: Path):
 
 
 def test_eval_job_on_l4_with_batched_envs(tmp_path: Path):
-    job = build_hf_job(CFG, "eval", tmp_path, stage="eval_a", results_repo="user/res",
-                       policy_path="user/smolvla-a-default", n_action_steps=1)
+    job = build_hf_job(
+        CFG,
+        "eval",
+        tmp_path,
+        stage="eval_a",
+        results_repo="user/res",
+        policy_path="user/smolvla-a-default",
+        n_action_steps=1,
+    )
     assert job.flavor == "l4x1"
     argv = _plan(job)["eval_argv"]
     assert "--eval.batch_size=10" in argv and "--policy.n_action_steps=1" in argv
@@ -57,13 +73,25 @@ def test_parity_eval_maps_libero_cameras(tmp_path: Path):
     from vlaexp.pipeline import LIBERO_TO_SMOLVLA, STAGES
 
     parity = next(s for s in STAGES if s.name == "parity")
-    job = build_hf_job(CFG, "eval", tmp_path, stage="parity", results_repo="user/res", policy_path=parity.policy,
-                       n_action_steps=1, rename_map=parity.rename_map)
+    job = build_hf_job(
+        CFG,
+        "eval",
+        tmp_path,
+        stage="parity",
+        results_repo="user/res",
+        policy_path=parity.policy,
+        n_action_steps=1,
+        rename_map=parity.rename_map,
+    )
     flag = next(a for a in _plan(job)["eval_argv"] if a.startswith("--rename_map="))
-    assert json.loads(flag.split("=", 1)[1]) == LIBERO_TO_SMOLVLA == {
-        "observation.images.image": "observation.images.camera1",
-        "observation.images.image2": "observation.images.camera2",
-    }
+    assert (
+        json.loads(flag.split("=", 1)[1])
+        == LIBERO_TO_SMOLVLA
+        == {
+            "observation.images.image": "observation.images.camera1",
+            "observation.images.image2": "observation.images.camera2",
+        }
+    )
 
 
 def _stage(name):
@@ -76,9 +104,19 @@ def test_plus_job_runs_sampled_variants_serially_with_more_time(tmp_path: Path):
     from vlaexp.pipeline import plus_task_ids
 
     st = _stage("plus_a")
-    job = build_hf_job(CFG, "eval", tmp_path, stage=st.name, results_repo="user/res", policy_path="user/a",
-                       n_action_steps=st.n_action_steps, env_type=st.env_type, task_ids=plus_task_ids(),
-                       n_episodes=st.n_episodes, long=True)
+    job = build_hf_job(
+        CFG,
+        "eval",
+        tmp_path,
+        stage=st.name,
+        results_repo="user/res",
+        policy_path="user/a",
+        n_action_steps=st.n_action_steps,
+        env_type=st.env_type,
+        task_ids=plus_task_ids(),
+        n_episodes=st.n_episodes,
+        long=True,
+    )
     plan = _plan(job)
     assert (job.flavor, job.timeout) == ("l4x1", "3h") and plan["env_type"] == "libero_plus"
     argv = plan["eval_argv"]
@@ -89,8 +127,16 @@ def test_plus_job_runs_sampled_variants_serially_with_more_time(tmp_path: Path):
 
 def test_pi05_job_installs_pi_extra_and_replans_every_10(tmp_path: Path):
     st = _stage("pi05")
-    job = build_hf_job(CFG, "eval", tmp_path, stage=st.name, results_repo="user/res", policy_path=st.policy,
-                       n_action_steps=st.n_action_steps, extras=st.extras)
+    job = build_hf_job(
+        CFG,
+        "eval",
+        tmp_path,
+        stage=st.name,
+        results_repo="user/res",
+        policy_path=st.policy,
+        n_action_steps=st.n_action_steps,
+        extras=st.extras,
+    )
     plan = _plan(job)
     assert plan["extras"] == ["pi"] and st.policy == "lerobot/pi05_libero_finetuned_v044"
     assert "--policy.n_action_steps=10" in plan["eval_argv"]
@@ -99,7 +145,8 @@ def test_pi05_job_installs_pi_extra_and_replans_every_10(tmp_path: Path):
 
 def test_kernel_installs_requested_extras():
     assert run_kernel.lerobot_spec("abc", ["pi"]) == (
-        "lerobot[smolvla,libero,peft,pi] @ git+https://github.com/huggingface/lerobot@abc")
+        "lerobot[smolvla,libero,peft,pi] @ git+https://github.com/huggingface/lerobot@abc"
+    )
 
 
 def test_plus_assets_dir_is_the_shallowest_match(tmp_path: Path):
@@ -125,8 +172,9 @@ def test_numpy2_patch_rewrites_removed_aliases(tmp_path: Path):
     f.parent.mkdir(parents=True)
     f.write_text("a = np.empty((2, 2), dtype=np.float_)\nb = np.NaN + np.Inf\nc = np.float64(1)\nd = np.complex_\n")
     n = run_kernel.patch_numpy2(tmp_path)
-    assert f.read_text() == ("a = np.empty((2, 2), dtype=np.float64)\nb = np.nan + np.inf\n"
-                             "c = np.float64(1)\nd = np.complex128\n")
+    assert f.read_text() == (
+        "a = np.empty((2, 2), dtype=np.float64)\nb = np.nan + np.inf\nc = np.float64(1)\nd = np.complex128\n"
+    )
     assert n == 4
 
 
@@ -135,8 +183,10 @@ def test_fork_patch_sizes_fog_to_the_image_and_fails_loudly_on_drift(tmp_path: P
 
     f = tmp_path / "libero" / "libero" / "envs" / "env_wrapper.py"
     f.parent.mkdir(parents=True)
-    f.write_text("    x += c[0] * plasma_fractal(wibbledecay=c[1])[:height_x, :weight_x][..., np.newaxis]\n"
-                 "    x = cv2.imdecode(np.fromstring(x.make_blob(), np.uint8),\n")
+    f.write_text(
+        "    x += c[0] * plasma_fractal(wibbledecay=c[1])[:height_x, :weight_x][..., np.newaxis]\n"
+        "    x = cv2.imdecode(np.fromstring(x.make_blob(), np.uint8),\n"
+    )
     run_kernel.patch_libero_plus_fork(tmp_path)
     src = f.read_text()
     assert "plasma_fractal(mapsize=max(256, 1 << (max(height_x, weight_x) - 1).bit_length()), wibbledecay=c[1])" in src

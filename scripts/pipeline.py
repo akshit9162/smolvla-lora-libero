@@ -15,8 +15,16 @@ from huggingface_hub import HfApi, get_token, snapshot_download
 
 from vlaexp.config import check_group, load_config
 from vlaexp.launch import HF_IMAGE, build_hf_job
-from vlaexp.pipeline import (STAGES, apply_budget, image_pull_failed, parse_smoke_log, pick_best, plus_task_ids,
-                             step_budget, worst_case_cost)
+from vlaexp.pipeline import (
+    STAGES,
+    apply_budget,
+    image_pull_failed,
+    parse_smoke_log,
+    pick_best,
+    plus_task_ids,
+    step_budget,
+    worst_case_cost,
+)
 from vlaexp.results import parse_eval_info
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +56,7 @@ def wait(api: HfApi, job_id: str) -> tuple[str, str]:
     while True:
         try:
             status = api.inspect_job(job_id=job_id, namespace=NAMESPACE).status
-        except Exception as e:  # noqa: BLE001  (this network resets TLS to huggingface.co; the job runs on)
+        except Exception as e:
             say(f"  status check failed ({type(e).__name__}); retrying in 60 s")
             time.sleep(60)
             continue
@@ -69,14 +77,14 @@ def fetch_outputs(api: HfApi, stage: str, job_id: str) -> Path:
         try:
             (out / "job_log.txt").write_text("\n".join(api.fetch_job_logs(job_id=job_id, namespace=NAMESPACE)))
             break
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             say(f"  log fetch failed ({type(e).__name__}), attempt {attempt + 1}/5")
             time.sleep(30)
     for attempt in range(5):
         try:
             snapshot_download(RESULTS_REPO, repo_type="dataset", allow_patterns=[f"{stage}/**"], local_dir=DOWNLOADS)
             break
-        except Exception as e:  # noqa: BLE001  (network reset, or no repo if the job died before uploading)
+        except Exception as e:
             say(f"  outputs download failed ({type(e).__name__}), attempt {attempt + 1}/5")
             time.sleep(30)
     return out
@@ -97,14 +105,14 @@ def submit_once(api, script: str, wait_s: int = 60, attempts: int = 6, **kw):
     for attempt in range(attempts):
         try:
             return api.run_uv_job(script, labels={"launch": tag}, **kw)
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             say(f"  launch attempt {attempt + 1} failed ({type(e).__name__}); checking whether the job was created")
             time.sleep(wait_s)
             for _ in range(attempts):
                 try:
                     found = list(api.list_jobs(labels={"launch": tag}, namespace=NAMESPACE))
                     break
-                except Exception:  # noqa: BLE001
+                except Exception:
                     time.sleep(wait_s)
             else:
                 raise
@@ -119,22 +127,46 @@ def launch(api: HfApi, token: str, st, state: dict) -> dict:
     if st.mode == "train":
         check_group([load_config(CONFIGS / f"{c}.toml") for c in ABC])
     policy = st.policy or (cfg.hub_repo if st.mode == "eval" else None)
-    job = build_hf_job(cfg, st.mode, ROOT / "build" / "hf", stage=st.name, results_repo=RESULTS_REPO,
-                       policy_path=policy, n_action_steps=st.n_action_steps, rename_map=st.rename_map,
-                       env_type=st.env_type, n_episodes=st.n_episodes, extras=st.extras,
-                       task_ids=plus_task_ids(st.plus_ids) if st.env_type == "libero_plus" else None,
-                       long=st.flavor_key == "eval_long")
-    info = submit_once(api, str(job.script), image=HF_IMAGE, flavor=job.flavor, timeout=job.timeout,
-                       secrets={"HF_TOKEN": token}, name=job.name)
+    job = build_hf_job(
+        cfg,
+        st.mode,
+        ROOT / "build" / "hf",
+        stage=st.name,
+        results_repo=RESULTS_REPO,
+        policy_path=policy,
+        n_action_steps=st.n_action_steps,
+        rename_map=st.rename_map,
+        env_type=st.env_type,
+        n_episodes=st.n_episodes,
+        extras=st.extras,
+        task_ids=plus_task_ids(st.plus_ids) if st.env_type == "libero_plus" else None,
+        long=st.flavor_key == "eval_long",
+    )
+    info = submit_once(
+        api,
+        str(job.script),
+        image=HF_IMAGE,
+        flavor=job.flavor,
+        timeout=job.timeout,
+        secrets={"HF_TOKEN": token},
+        name=job.name,
+    )
     say(f"{st.name}: launched {info.id} on {job.flavor} ({job.timeout} max) {info.url}")
-    return {"job_id": info.id, "url": info.url, "config": cfg_name, "flavor": job.flavor,
-            "timeout": job.timeout, "launched": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    return {
+        "job_id": info.id,
+        "url": info.url,
+        "config": cfg_name,
+        "flavor": job.flavor,
+        "timeout": job.timeout,
+        "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
+    }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cap", type=float, default=15.0,
-                    help="USD; refuse to start if the pending stages' worst case exceeds it")
+    ap.add_argument(
+        "--cap", type=float, default=15.0, help="USD; refuse to start if the pending stages' worst case exceeds it"
+    )
     ap.add_argument("--until", help="stop after this stage")
     args = ap.parse_args()
 

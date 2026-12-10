@@ -24,11 +24,21 @@ def main() -> None:
     ap.add_argument("--per-cell", type=int, default=3)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
-    with urllib.request.urlopen(URL, timeout=60) as r:  # noqa: S310  (fixed https URL)
+    with urllib.request.urlopen(URL, timeout=60) as r:
         entries = json.load(r)["libero_spatial"]
     sample = stratified_sample(entries, args.per_cell, args.seed)
-    OUT.write_text(json.dumps({"fork_sha": FORK_SHA, "suite": "libero_spatial", "per_cell": args.per_cell,
-                               "seed": args.seed, "variants": sample}, indent=1))
+    OUT.write_text(
+        json.dumps(
+            {
+                "fork_sha": FORK_SHA,
+                "suite": "libero_spatial",
+                "per_cell": args.per_cell,
+                "seed": args.seed,
+                "variants": sample,
+            },
+            indent=1,
+        )
+    )
     print(f"{len(sample)} variants -> {OUT}")
     print(Counter(s["category"] for s in sample))
     print("difficulty", sorted(Counter(s["difficulty"] for s in sample).items()))

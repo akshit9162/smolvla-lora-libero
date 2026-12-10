@@ -20,6 +20,13 @@ def test_parse_smoke_log_requires_ok():
         parse_smoke_log(SMOKE_LOG.replace("SMOKE OK", "boom"))
 
 
+@pytest.mark.parametrize("tag", ["PROBE", "THROUGHPUT"])
+def test_parse_smoke_log_names_a_missing_line(tag):
+    log = "\n".join(ln for ln in SMOKE_LOG.splitlines() if tag not in ln)
+    with pytest.raises(ValueError, match=tag):
+        parse_smoke_log(log)
+
+
 def test_parse_smoke_log_no_amp_means_fp32():
     log = SMOKE_LOG.replace('"mixed_precision": "bf16"', '"mixed_precision": "no"')
     assert parse_smoke_log(log)["precision"] == "fp32"
@@ -40,8 +47,25 @@ def test_apply_budget_rewrites_pending_fields():
 def test_stages_run_in_plan_order():
     # chunk 1 is eval of the best run itself (paper protocol), so only 10 and 50 are new evals
     assert [s.name for s in STAGES] == [
-        "smoke", "parity", "train_a", "train_b", "train_c", "eval_a", "eval_b", "eval_c", "chunk_10", "chunk_50",
-        "plus_smoke", "plus_a", "pi05", "plus_pi05", "plus_b", "plus_c", "plus_parity", "eval_b_c10", "eval_c_c10",
+        "smoke",
+        "parity",
+        "train_a",
+        "train_b",
+        "train_c",
+        "eval_a",
+        "eval_b",
+        "eval_c",
+        "chunk_10",
+        "chunk_50",
+        "plus_smoke",
+        "plus_a",
+        "pi05",
+        "plus_pi05",
+        "plus_b",
+        "plus_c",
+        "plus_parity",
+        "eval_b_c10",
+        "eval_c_c10",
     ]
 
 

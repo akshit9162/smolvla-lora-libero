@@ -10,8 +10,10 @@ from vlaexp.launch import HF_FLAVOR, HF_PRICE_PER_HOUR
 PARITY_POLICY = "lerobot/smolvla_libero"
 # LeRobot's own LIBERO parity mapping (benchmarks/benchmarks.yaml at the pinned commit): the public
 # checkpoint was trained on camera1/camera2; our runs train on the dataset's own names and need none.
-LIBERO_TO_SMOLVLA = {"observation.images.image": "observation.images.camera1",
-                     "observation.images.image2": "observation.images.camera2"}
+LIBERO_TO_SMOLVLA = {
+    "observation.images.image": "observation.images.camera1",
+    "observation.images.image2": "observation.images.camera2",
+}
 PI05_POLICY = "lerobot/pi05_libero_finetuned_v044"  # LeRobot docs: 97 % Spatial at n_action_steps=10
 PLUS_SAMPLE = Path(__file__).resolve().parents[2] / "configs" / "libero_plus_sample.json"
 TRAIN_HOURS = 1.5  # of the 2 h train timeout; the rest covers install, dataset download, final push
@@ -82,11 +84,18 @@ def worst_case_cost(stages=STAGES) -> float:
     return total
 
 
+def _find(pattern: str, log: str, tag: str) -> str:
+    m = re.search(pattern, log)
+    if m is None:
+        raise ValueError(f"smoke log has no {tag} line")
+    return m.group(1)
+
+
 def parse_smoke_log(log: str) -> dict:
     if "SMOKE OK" not in log:
         raise ValueError("smoke log has no SMOKE OK line: the smoke stage did not finish")
-    probe = json.loads(re.search(r"PROBE (\{.*\})", log).group(1))
-    sps = float(re.search(r"THROUGHPUT steps_per_sec=([0-9.]+)", log).group(1))
+    probe = json.loads(_find(r"PROBE (\{.*\})", log, "PROBE"))
+    sps = float(_find(r"THROUGHPUT steps_per_sec=([0-9.]+)", log, "THROUGHPUT"))
     mp = probe["mixed_precision"]
     return {"batch_size": probe["batch_size"], "precision": "fp32" if mp == "no" else mp, "steps_per_sec": sps}
 
@@ -106,7 +115,7 @@ def apply_budget(text: str, steps: int, batch_size: int, precision: str) -> str:
 
 def pick_best(success: dict[str, float]) -> str:
     """Highest success rate; ties go to the earlier run (A before B before C)."""
-    return max(success, key=success.get)
+    return max(success, key=lambda run: success[run])
 
 
 def image_pull_failed(stage: str, message: str) -> bool:

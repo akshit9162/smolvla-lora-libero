@@ -27,8 +27,15 @@ def stratified_sample(entries: list[dict], per_cell: int, seed: int) -> list[dic
         if len(members) < per_cell:
             raise ValueError(f"cell ({category}, {base}) has only {len(members)} variants, need {per_cell}")
         for e in sorted(rng.sample(sorted(members, key=lambda m: m["id"]), per_cell), key=lambda m: m["id"]):
-            sample.append({"task_id": e["id"] - 1, "category": category, "base_task": base,
-                           "difficulty": e["difficulty_level"], "name": e["name"]})
+            sample.append(
+                {
+                    "task_id": e["id"] - 1,
+                    "category": category,
+                    "base_task": base,
+                    "difficulty": e["difficulty_level"],
+                    "name": e["name"],
+                }
+            )
     return sorted(sample, key=lambda s: s["task_id"])
 
 

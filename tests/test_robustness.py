@@ -22,8 +22,9 @@ def _entries(n_bases=2, per=5):
     for b in range(n_bases):
         for cat, suf in SUFFIXES.items():
             for i in range(per):
-                out.append({"id": uid, "name": f"{BASE}{b}" + suf.format(i=i), "category": cat,
-                            "difficulty_level": 1 + i % 5})
+                out.append(
+                    {"id": uid, "name": f"{BASE}{b}" + suf.format(i=i), "category": cat, "difficulty_level": 1 + i % 5}
+                )
                 uid += 1
     return out
 

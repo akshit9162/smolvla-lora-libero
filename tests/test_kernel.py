@@ -11,8 +11,17 @@ run_kernel = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run_kernel)
 
 CFG = RunConfig(
-    name="smoke", group="smoke", lerobot_commit="abc123", seed=1000, steps=200, batch_size=8,
-    lr=1e-4, scheduler_decay_lr=2.5e-6, precision="fp32", hub_repo="user/smoke", save_freq=100,
+    name="smoke",
+    group="smoke",
+    lerobot_commit="abc123",
+    seed=1000,
+    steps=200,
+    batch_size=8,
+    lr=1e-4,
+    scheduler_decay_lr=2.5e-6,
+    precision="fp32",
+    hub_repo="user/smoke",
+    save_freq=100,
 )
 
 
@@ -33,7 +42,10 @@ def test_steps_per_sec_none_without_step_lines():
 def test_with_overrides_replaces_existing_flag():
     argv = ["lerobot-train", "--steps=200", "--batch_size=8"]
     assert run_kernel.with_overrides(argv, {"--steps": "20", "--policy.use_amp": "true"}) == [
-        "lerobot-train", "--steps=20", "--batch_size=8", "--policy.use_amp=true",
+        "lerobot-train",
+        "--steps=20",
+        "--batch_size=8",
+        "--policy.use_amp=true",
     ]
 
 
@@ -60,20 +72,24 @@ def test_build_kernel_eval_requires_policy(tmp_path: Path):
 
 
 def run_kernel_plan(script: str) -> dict:
-    line = next(l for l in script.splitlines() if l.startswith("PLAN = "))
-    return json.loads(line[len("PLAN = "):])
+    line = next(ln for ln in script.splitlines() if ln.startswith("PLAN = "))
+    return json.loads(line[len("PLAN = ") :])
 
 
 def test_resume_argv_keeps_step_target():
     argv = ["lerobot-train", "--steps=200", "--batch_size=8"]
     assert run_kernel.resume_argv(argv, Path("/x/train_config.json")) == [
-        "lerobot-train", "--config_path=/x/train_config.json", "--resume=true", "--steps=200",
+        "lerobot-train",
+        "--config_path=/x/train_config.json",
+        "--resume=true",
+        "--steps=200",
     ]
 
 
 def test_build_kernel_refuses_unset_step_budget(tmp_path: Path):
-    import pytest
     from dataclasses import replace
+
+    import pytest
 
     with pytest.raises(ValueError, match="steps"):
         build_kernel(replace(CFG, steps=0), "train", tmp_path, kaggle_user="someone")
